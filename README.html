@@ -74,13 +74,22 @@ aside p,.report p{margin-top:6px;max-width:60em}
 .note{font-size:14px;padding:16px 0 0;border-top:1px dashed var(--rule)}
 .trail{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:30px 0}
 .trail h3{margin:4px 0 6px}
-.trail a{font:600 14px var(--mono);text-decoration:underline;text-underline-offset:4px}
+#walk .step h3 a{display:block;font:600 14px/1.7 var(--mono);text-decoration:underline;text-underline-offset:4px;margin-top:8px;color:var(--accent)}
+#walk .step h3 a:hover{color:var(--ink)}
+#walk .case-note{font-size:14px;margin-top:10px}
+#walk .dialogue{background:var(--white);border:1px solid var(--rule);border-radius:5px;padding:18px 22px}
+.dialogue p+p,#walk .try .sample{margin-top:14px}
+.dialogue b,.report b{color:var(--ink)}
+#walk .report{margin-bottom:0}
+#walk .report h3{margin-top:6px;font-size:18px}
+#walk .step table{margin:0;font-size:15px}
+#walk .step td:first-child{width:25%;font-weight:600}
 #walk>.try{margin-top:24px}
 #walk .sample{font-weight:600}
-#walk .try .sample{font-family:var(--serif);font-size:clamp(19px,2vw,25px)}
+#walk .try .sample{font-weight:400;color:var(--text)}
 table{border-collapse:collapse;width:100%;margin:15px 0}
 th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--rule)}
-td:last-child{white-space:nowrap}
+th,td{vertical-align:top;overflow-wrap:anywhere}
 .sample,pre{background:#eaf0e6;border-radius:4px;margin:0 0 15px;padding:14px 17px;white-space:pre-wrap;overflow-wrap:anywhere}
 pre{font:14px/1.9 var(--mono)}
 .commands{position:relative}.commands pre{padding-right:130px;margin:0}.commands button{position:absolute;right:16px;top:50%;transform:translateY(-50%)}
@@ -213,7 +222,7 @@ td,th{padding:8px 4px;font-size:14px;vertical-align:top}td:first-child{width:30%
 <details id="manage-personal-projects"><summary><b>接入与拆分工作区<code>manage-personal-projects</code></b><span>想接入已有仓库，或给子任务独立规则</span></summary>
 <div class="answer"><small>根目录 · 共用技能</small><div class="sample">帮我接入现有职业仓，先查看它的 AGENTS.md，保留原目录。</div><button data-copy>复制示例</button><p><b>预期结果　</b>核实路径和规则，登记后能重新定位。没有路径时先询问。</p></div></details>
 <details id="resume-project"><summary><b>接着做项目<code>resume-project</code></b><span>换了对话或中断一段时间，想知道下一步</span></summary>
-<div class="answer"><small>根目录 · 共用技能</small><div class="sample">接着上次的配菜项目，只看交接和最近测试，先说卡在哪。</div><button data-copy>复制示例</button><p><b>预期结果　</b>返回已验证进度、缺失依据和下一步，不要求先清空旧笔记。</p></div></details>
+<div class="answer"><small>根目录 · 共用技能</small><div class="sample">接着上次的求职准备，看看岗位稿和面试复盘，还有哪些证据没补？</div><button data-copy>复制示例</button><p><b>预期结果　</b>返回已验证进度、缺失依据和下一步，不要求先清空旧笔记。</p></div></details>
 <details id="correct-context"><summary><b>纠错与停止使用<code>correct-context</code></b><span>发现事实错误、改变主意或撤回引用许可</span></summary>
 <div class="answer"><small>根目录 · 共用技能</small><div class="sample">这条素材以后别再引用，原件保留。查一下哪些稿子受影响。</div><button data-copy>复制示例</button><p><b>预期结果　</b>排查已知引用，说明已停止使用的范围和仍未核实的副本。</p></div></details>
 <details id="review-output"><summary><b>审查对外表述<code>review-output</code></b><span>一次实践要写给不同读者，担心夸大或泄露</span></summary>
@@ -305,25 +314,84 @@ npm run desk -- route 摄影/街拍集</pre><button data-copy>复制命令</butt
 
 <section id="walk">
 <div class="tag">05　/　模拟案例</div>
-<h2>少了鸡蛋，推荐结果应该怎么变？</h2>
-<p class="intro">假设你在做一个菜谱产品。下面用一条虚构请求，看看工作台怎么把你带到合适的子项目。</p>
-<div class="try"><div class="sample">用户选了「不用补买」。拿掉鸡蛋后，还会推荐番茄炒蛋吗？先帮我设计一组验证用例。</div><button data-copy>复制模拟请求</button></div>
-<div class="trail">
-<div><small>01　菜谱产品</small><h3>先辨认任务</h3><p>如果想改功能，在这里用 <a href="#product-change">product-change</a> 梳理需求。这次要验证已有行为，继续往下找。</p></div>
-<div><small>02　智能配菜</small><h3>沿用库存约束</h3><p>只问今晚吃什么，在这里用 <a href="#meal-plan">meal-plan</a> 就够了。这次还要比较两次输入，继续进入验证项目。</p></div>
-<div><small>03　推荐验证</small><h3>交付对照用例</h3><p>用 <a href="#check-menu">check-menu</a>，只改变鸡蛋这一项。按本层约定，面向测试人员，优先报告失败用例。</p></div>
+<h2>软件工程师怎么准备一场 FDE 面试？</h2>
+<p class="intro">我想找前线部署工程师（FDE）的工作。手里有几版旧简历、一堆项目记录，还有一份感兴趣的岗位说明（JD）。我会先把经历核实一次，以后换岗位就从这里重新选材。</p>
+<p class="case-note">下面沿用我准备简历的方法。项目、岗位和对话均为虚构。</p>
+<div class="trail" aria-label="职业发展工作区的三个去处">
+<div><small>领域 / 职业能力</small><h3>我能证明什么</h3><p>从经历中归纳能力，每项都能查回原始材料。</p></div>
+<div><small>项目 / FDE 求职</small><h3>这份工作要什么</h3><p>按岗位保留 JD、差距、面试问题和复盘。</p></div>
+<div><small>作品 / 简历</small><h3>这次给对方看什么</h3><p>保留一份通用底稿，每个岗位另有自己的版本。</p></div>
 </div>
-<div class="report">
-<h3>模拟答复</h3>
-<p>目前只有范本，尚未运行真实产品。请固定同一版本，打开「不用补买」，分别试下面两组库存。</p>
-<table><thead><tr><th>输入库存</th><th>预期结果</th><th>实测</th></tr></thead><tbody>
-<tr><td>番茄、油、盐</td><td>不应出现番茄炒蛋。如果出现，记录为失败。</td><td>未运行</td></tr>
-<tr><td>番茄、油、盐、鸡蛋</td><td>番茄炒蛋符合库存条件，可以入选。</td><td>未运行</td></tr>
+
+<div class="steps">
+<article class="step">
+<h3>收集素材，核实个人贡献<a href="#career-evidence">career-evidence ↗</a></h3>
+<p>旧简历只写了「参与 AI 会议室预约助手建设」。我把可以用的项目记录交给 AI，让它找出这句话里没讲清楚的部分。</p>
+<div class="dialogue">
+<p><b>AI</b>　有人说「帮我订明天上午十点的 301」，两个园区都有 301。你具体改了哪一步？</p>
+<p><b>我</b>　我跟前台核对过，同名房间不能直接订。我负责查会议室目录，命中多个房间就先问园区，确认后再调用预约接口。识别时间是同事做的。</p>
+</div>
+<table><thead><tr><th>原始素材</th><th>核实后留下的事实</th></tr></thead><tbody>
+<tr><td>A · 需求记录</td><td>我与前台确认了同名会议室的处理规则。</td></tr>
+<tr><td>B · 任务单和代码</td><td>我实现目录查询、园区追问和预约接口对接。同事负责时间识别。</td></tr>
+<tr><td>C · 回归测试</td><td>同名时先追问，指定园区后才提交预约。没有线上误订率数据。</td></tr>
 </tbody></table>
-<p>拿到两次实际推荐列表后，才能判断产品有没有把缺食材的菜列进来。</p>
+</article>
+
+<article class="step">
+<h3>生成一份通用简历<a href="#resume-review">resume-review ↗</a></h3>
+<p>我会先看 AI 写的项目段，逐句查回原始材料。职称保留「软件工程师」，FDE 是这次求职的目标。</p>
+<div class="report"><small>通用底稿　/　项目经历节选</small>
+<h3>软件工程师 · AI 会议室预约助手</h3>
+<p>负责会议室目录查询与预约接口对接。遇到同名会议室时，增加园区确认步骤，并通过回归测试验证提交顺序。</p></div>
+<p>第一句对应 B，第二句对应 B、C。证据编号留在自己的审查表里。测试回答不了上线后少订错了多少次，所以稿子里没有写「降低误订率」。</p>
+</article>
+
+<article class="step">
+<h3>拿一份 JD 逐项匹配<a href="#job-matching">job-matching ↗</a></h3>
+<div class="dialogue"><small>模拟 JD　/　前线部署工程师</small><p>能走访业务现场，把模糊需求转成可验收的功能，跟踪上线效果。有外部客户交付经验优先。</p></div>
+<p>先让 AI 只做匹配。哪些已经有据可查，哪些要回去问，哪些可能得换一个项目来讲？</p>
+<table><thead><tr><th>岗位要求</th><th>手头证据</th><th>下一步</th></tr></thead><tbody>
+<tr><td>了解现场流程</td><td>A · 与前台核对规则</td><td>讲清为什么不能直接订第一个房间。</td></tr>
+<tr><td>落地并验收</td><td>B、C · 实现和测试</td><td>展示追问前后两步的结果。</td></tr>
+<tr><td>跟踪上线效果</td><td>只有测试记录</td><td>查真实使用数据，暂不写收益。</td></tr>
+<tr><td>外部客户交付<br>（加分项）</td><td>这次是内部协作</td><td>另找可举证的经历，保留这项缺口。</td></tr>
+</tbody></table>
+</article>
+
+<article class="step">
+<h3>按岗位另写一版<a href="#resume-review">resume-review ↗</a></h3>
+<p>这个岗位看重现场判断。我让 AI 保留通用稿，另写一版，把为什么要多问一句放在技术实现前面。</p>
+<div class="report"><small>FDE 岗位稿　/　同一段经历</small>
+<p>两个园区都有 301 会议室。与前台确认预约规则后，我将同名房间的处理改为先追问园区，确认后再提交预约。回归测试验证了园区未明确时不会直接提交预约。</p></div>
+<p>这一版用上了 A 里的现场约束。B、C 仍然支撑实现和验证。稿件留待本人审阅，工作台不会自动投递。</p>
+</article>
+
+<article class="step">
+<h3>模拟面试，复盘追问<a href="#interview">interview ↗</a></h3>
+<p>面试前，我让 AI 拿着这份 JD 和刚写好的简历，一次只问一题，等我回答后再追问。</p>
+<div class="dialogue">
+<p><b>面试官</b>　为什么不让模型自己选一个最可能的 301？</p>
+<p><b>我</b>　两个房间都符合输入，猜错就会订到另一个园区。我查目录，只有出现多个候选时才追问。</p>
+<p><b>面试官</b>　那你怎么知道误订减少了？</p>
+<p><b>我</b>　我能确认测试里没选园区前不会提交。线上少了多少误订，还需要核对实际预约记录。</p>
 </div>
-<details><summary><b>在本机核对路径</b><span>看哪些规则被替换，哪些仍然有效。</span></summary><div class="answer"><pre class="sample">npm run desk -- map 菜谱
-npm run desk -- route 菜谱/智能配菜/推荐验证</pre><button data-copy>复制命令</button><p>第一条列直接子层，第二条列沿途规则和可用技能。回答对象变成「测试人员」，上层的「不自动下单」仍生效。命令只预览工作台的选择过程，不启动 AI 或运行菜谱产品。</p></div></details>
+<div class="report"><small>面试复盘　/　留给下一次对话</small>
+<p><b>表达上</b>，先说两个园区都有 301，面试官就能听懂为什么要追问。</p>
+<p><b>证据上</b>，还缺真实使用结果。保留当时的回答，等补到证据再检查哪些简历版本需要更新。</p></div>
+<p>下次只要说「接着上次 301 的追问练。如果拿不到线上数据，我该怎么设计验证？」</p>
+</article>
+</div>
+<div class="try">
+<h3>换成你的经历，试一轮</h3>
+<div class="sample">我想准备一份求职简历。先问我想找什么工作，再让我选一个项目，提供一小段脱敏的原始材料。一次问一个问题，分清我做了什么、团队做了什么、结果怎么验证。我确认后，先写一份通用底稿。等我给出 JD，逐条匹配，列出缺口。经我确认再单独生成岗位版，保留底稿。最后用简历里的一句话开始模拟面试，等我回答再追问，复盘时分清表达问题和待补证据。不要把示例当成我的经历，也不要代我投递。</div>
+<button data-copy>复制求职开场白</button>
+</div>
+<details><summary><b>在本机核对路径</b><span>职业能力、FDE 求职和简历分别在哪一层？</span></summary>
+<div class="answer"><pre class="sample">npm run desk -- map 职业发展
+npm run desk -- route 职业发展/FDE求职
+npm run desk -- route 职业发展/简历</pre><button data-copy>复制命令</button>
+<p>第一条列出职业发展的三个子层。后两条分别查看求职项目和简历作品的规则。招聘团队是求职项目的受众，两个分支都保留「禁止自动投递」。这些命令只展示规则和路径，不生成简历。</p></div></details>
 </section>
 </main>
 <footer><span>个人 AI 工作台　/　离线手册</span><a href="#top">回到顶部 ↑</a></footer>
@@ -366,7 +434,7 @@ function jump(){
  query.value='';pick(blocks.indexOf(d.closest('article'))+1);d.open=true;d.scrollIntoView({block:'start'});
 }
 window.addEventListener('hashchange',jump);
-all('.trail a').forEach(a=>a.onclick=()=>{if(location.hash===a.hash)jump()});jump();
+all('#walk .step a').forEach(a=>a.onclick=()=>{if(location.hash===a.hash)jump()});jump();
 all('[data-copy]').forEach(b=>{
  const initial=b.textContent;
  b.onclick=async()=>{

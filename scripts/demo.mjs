@@ -19,11 +19,11 @@ function desk(...args) {
 try {
   const example = resolveContext(
     {
-      name: "菜谱产品",
+      name: "职业发展",
       group: "项目",
-      template: join(root, "项目", "菜谱产品"),
+      template: join(root, "项目", "职业发展"),
     },
-    ["智能配菜", "推荐验证"],
+    ["FDE求职"],
     { templateOnly: true },
   );
   console.log("按层读规则 · " + example.path);
@@ -32,8 +32,15 @@ try {
       key + " · " + value + " （来自" + example.preferenceSources[key] + "）",
     );
   console.log("保留限制 · " + example.restrictions.join("、") + "\n");
-  console.log("同一个报修助手项目，三个去处（按用途预览，不读取真实资料）");
   const routes = desk("map");
+  const career = routes.find((item) => item.name === "职业发展");
+  console.log("从经历到面试 · 按用途查技能，不读取个人履历");
+  for (const job of ["经历核验", "简历改写", "岗位匹配", "面试准备", "面试复盘"]) {
+    const skill = career.jobSkills[job] ?? career.skill;
+    assert.ok(example.skills[skill], job);
+    console.log(job + " → " + skill);
+  }
+  console.log("\n同一个报修助手项目，三个去处（按用途预览，不读取真实资料）");
   for (const job of ["交付验收", "岗位匹配", "周刊选稿"]) {
     const entry = routes.find((item) => item.jobs.includes(job));
     console.log(
