@@ -29,12 +29,15 @@
     "name": "职业发展",
     "group": "项目",
     "aliases": ["个人简历", "简历", "职业", "求职"],
-    "jobs": ["经历核验", "岗位匹配", "简历改写", "面试准备", "面试复盘"],
+    "jobs": ["职业素材", "经历核验", "职业画像", "岗位研究", "岗位匹配", "简历改写", "项目讲法", "面试准备", "模拟面试", "面试复盘"],
     "truth": "原始证据支撑个人贡献，目标岗位只决定选材。",
     "skill": "career-evidence",
     "jobSkills": {
+      "岗位研究": "job-matching",
       "岗位匹配": "job-matching",
       "简历改写": "resume-review",
+      "项目讲法": "resume-review",
+      "模拟面试": "interview",
       "面试准备": "interview",
       "面试复盘": "interview"
     }

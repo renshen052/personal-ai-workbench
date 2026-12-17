@@ -76,29 +76,36 @@ aside p,.report p{margin-top:6px;max-width:60em}
 .job-map figcaption{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;letter-spacing:0;color:var(--ink);font-size:17px;margin:0 0 16px}
 .job-map figcaption span{font-weight:400;font-size:14px;color:var(--text)}
 .job-map{--branch:102px;--gap:16px}
-.job-flow{display:grid;grid-template-columns:16% 4% 16% 4% 16% 5% 18% 5% 16%;align-items:center}
+.job-flow{display:grid;grid-template-columns:37% 5% 15% 4% 18% 4% 17%;align-items:center}
 .job-flow a{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--white);border:1px solid #678a7d;border-radius:6px;height:var(--branch);text-align:center;line-height:1.5;padding:3px}
 .job-flow b{font-size:17px;margin:4px 0}
 .job-flow span{font-size:13px}
 .job-flow a:hover{color:var(--ink);outline:2px solid var(--accent);outline-offset:1px}
 .job-flow .compare{background:var(--ink);color:var(--white)}
 .job-flow .compare small{color:#ffae86}
-.job-pair{display:grid;gap:var(--gap)}
-.job-pair a{border-top:3px solid var(--accent)}
+.job-pair{display:grid;grid-template-columns:45% 10% 45%;align-items:center;row-gap:var(--gap)}
+.job-pair a{border-top:3px solid var(--accent)}.job-pair a:nth-of-type(n+3){border-top-color:#678a7d}
 .job-flow .next,.job-flow .fork{position:relative;height:1.5px;width:100%;background:var(--ink)}
 .job-flow .next:after,.feedback:after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);border:5px solid transparent;border-left:7px solid var(--ink);border-right:0}
 .job-flow .fork{height:calc(var(--branch) + var(--gap));overflow:visible;background:none;stroke:var(--ink);fill:none}
 .fork path{vector-effect:non-scaling-stroke;stroke-width:1.5}
-.feedback{position:relative;margin:calc((var(--branch) + var(--gap)) / -2) 8% 0;height:calc((var(--branch) + var(--gap)) / 2 + 30px);border:1.5px dashed var(--accent);border-top:none;border-radius:0 0 10px 10px;display:flex;align-items:flex-end;justify-content:center}
+.feedback{position:relative;margin:0 8.5% 0 -1.6%;height:30px;border:1.5px dashed var(--accent);border-top:none;border-radius:0 0 10px 10px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.feedback:before{content:"";position:absolute;bottom:100%;right:-1.5px;height:calc((var(--branch) + var(--gap)) / 2);border-right:1.5px dashed var(--accent)}
 .feedback span{font-size:14px;font-weight:600;line-height:1.5;text-align:center;transform:translateY(50%);padding:0 16px;background:#edf2e9;color:#963a20}
-.feedback:after{left:0;right:auto;top:0;border-left-color:var(--accent);transform:translate(-56%,1px) rotate(-90deg)}
+.feedback:after{left:-1.5px;right:auto;top:auto;bottom:100%;width:1.65%;height:calc(var(--branch) * 1.5 + var(--gap));transform:none;border:1.5px dashed var(--accent);border-right:0;border-bottom:0;border-radius:8px 0 0 0}
+@media(min-width:881px){.job-pair{position:relative}.job-pair:before{content:"";position:absolute;right:100%;top:calc(var(--branch) / 2 - 5px);border:5px solid transparent;border-left:7px solid var(--accent);border-right:0}}
 .job-notes .answer>a{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.drafts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.story{margin:32px 0 20px}
+.story>p{margin:6px 0 16px}
+.story ol{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.story li{border-top:2px solid var(--ink);padding:14px 0}
+.story b{display:block;font-size:18px;margin:5px 0}
+.story li p{font-size:15px}
 .job-notes .report{margin:12px 0;padding:15px 20px}
 #walk>.try{margin-top:24px}
 #walk .try .sample{margin-top:14px;color:var(--text)}
 @media(max-width:1050px){
-.job-map{padding:18px 2% 32px}
+.job-map{padding:18px 3% 32px}
 .job-flow b{font-size:15px}.job-flow span,.job-flow small{font-size:12px}
 }
 @media(max-width:880px){
@@ -112,13 +119,14 @@ aside p,.report p{margin-top:6px;max-width:60em}
 .job-flow .next:after{top:auto;bottom:0;right:auto;left:50%;transform:translate(-50%,-1px) rotate(90deg)}
 .job-flow .fork{height:28px;width:calc(50% + 5px)}
 .job-flow .fork path{transform:matrix(0,1,1,0,0,0)}
-.job-pair{grid-template-columns:1fr 1fr;width:100%}
-.job-pair a{height:auto;min-height:92px}
+.job-pair{grid-template-columns:1fr 1fr;grid-template-rows:auto 20px auto;grid-auto-flow:column;width:100%;gap:0 var(--gap)}
+.job-pair .next{justify-self:center}
+.job-pair a{height:100%;min-height:92px}.job-pair span{font-size:12px}
 .feedback{height:auto;margin:16px 0 0;border:0;display:block}
 .feedback span{display:block;padding:0;font-size:13px;transform:none}
 .feedback span:before{content:"↺　"}
-.feedback:after{display:none}
-.drafts{grid-template-columns:1fr;gap:0}
+.feedback:before,.feedback:after{display:none}
+.story ol{grid-template-columns:1fr;gap:0}.story li{padding:12px 0}.story b{display:inline;font-size:16px;margin-left:10px}.story li p{margin-top:6px}
 }
 table{border-collapse:collapse;width:100%;margin:15px 0}
 th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--rule)}
@@ -262,12 +270,12 @@ td,th{padding:8px 4px;font-size:14px;vertical-align:top}td:first-child{width:30%
 <div class="answer"><small>根目录 · 共用技能</small><div class="sample">看看这份内部复盘里，哪些句子不能原样放进公开文章。</div><button data-copy>复制示例</button><p><b>预期结果　</b>逐句指出证据和披露问题，提出可用改写，仍由本人决定是否发布。</p></div></details>
 </article>
 <article><h3>职业与求职</h3>
-<details id="career-evidence"><summary><b>核实个人经历<code>career-evidence</code></b><span>资料来自多个版本，个人与团队贡献混在一起</span></summary>
-<div class="answer"><small>项目 › 职业发展</small><div class="sample">这两段项目描述里，哪些能证明是我亲自做的？</div><button data-copy>复制示例</button><p><b>预期结果　</b>区分个人和团队贡献、同源转述及事实冲突，列出还缺的凭据。</p></div></details>
+<details id="career-evidence"><summary><b>整理素材与职业画像<code>career-evidence</code></b><span>日常收材料、复盘项目，或更新职业画像</span></summary>
+<div class="answer"><small>项目 › 职业发展</small><div class="sample">这是我带用户试用的讲稿，和以前的项目记录放一起，先留原文。</div><button data-copy>复制示例</button><p><b>预期结果　</b>原件位置与关联项目。按需再整理贡献、证据、能力矩阵和履历母版。</p></div></details>
 <details id="job-matching"><summary><b>匹配岗位<code>job-matching</code></b><span>手里有岗位描述，想判断匹配程度</span></summary>
 <div class="answer"><small>项目 › 职业发展</small><div class="sample">对照这份 FDE 招聘要求和我的经历，先分析差距，不写简历。</div><button data-copy>复制示例</button><p><b>预期结果　</b>逐项列出已有证据、待核实项和真实缺口，材料没提到的不推断为不会。</p></div></details>
-<details id="resume-review"><summary><b>生成与复核简历<code>resume-review</code></b><span>要为某个岗位改一版简历，或审查关键句</span></summary>
-<div class="answer"><small>项目 › 职业发展</small><div class="sample">按这个岗位改项目段，每句标明依据。不要替我投递。</div><button data-copy>复制示例</button><p><b>预期结果　</b>有出处的岗位稿、待核的数字和责任范围，保留原版本。</p></div></details>
+<details id="resume-review"><summary><b>简历与项目讲法<code>resume-review</code></b><span>准备岗位材料或核对关键句</span></summary>
+<div class="answer"><small>项目 › 职业发展</small><div class="sample">按这份 JD 准备简历、三种时长的介绍和项目讲法，再帮我查一遍出处。</div><button data-copy>复制示例</button><p><b>预期结果　</b>分岗位留版本，关键句能回查证据和披露范围，保留原稿。</p></div></details>
 <details id="interview"><summary><b>面试练习与复盘<code>interview</code></b><span>需要模拟追问或分析一次真实面试</span></summary>
 <div class="answer"><small>项目 › 职业发展</small><div class="sample">围绕简历里这句“负责接入”追问我，一次只问一个问题。</div><button data-copy>复制示例</button><p><b>预期结果　</b>从背景、约束追问到验证，区分事实、表达、证据与能力缺口。</p></div></details>
 </article>
@@ -346,95 +354,101 @@ npm run desk -- route 摄影/街拍集</pre><button data-copy>复制命令</butt
 </section>
 
 <section id="walk">
-<div class="tag">05　/　模拟案例 · 经历与岗位均为虚构</div>
-<h2>软件工程师如何用 AI 准备一轮求职？</h2>
-<p class="intro">我做过三个项目，想看看自己更适合前线部署工程师（FDE），还是 AI 平台工程师。先把经历核实一遍，再对照两份岗位说明（JD）选项目、改简历、练面试。</p>
-
+<div class="tag">05　/　个人简历 · 工作方法与虚构案例</div>
+<h2>把日常工作积累成职业资产</h2>
+<p class="intro">今天给 AI 一份讲稿，说「这也是素材，帮我留一下」。几个月后，发来一份岗位说明（JD），它就能从核实过的经历里选材，帮我写简历、讲项目、练面试。</p>
 <figure class="job-map">
-<figcaption>一份简历底稿，两个求职方向<span>点选各步，查看具体做法和产出</span></figcaption>
+<figcaption>个人职业资产与求职工作区<span>点流程图，查看每一步的输入和产出</span></figcaption>
 <div class="job-flow">
-<a href="#collect"><small>01</small><b>收集素材</b><span>核实三个项目的分工</span></a>
-<i class="next" aria-hidden="true"></i>
-<a href="#base-cv"><small>02</small><b>生成通用简历</b><span>保留原职称和出处</span></a>
-<i class="next" aria-hidden="true"></i>
-<a class="compare" href="#match"><small>03</small><b>匹配两份 JD</b><span>找出优势和缺口</span></a>
-<svg class="fork" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H44M100 0H44V100H100"/></svg>
 <div class="job-pair">
-<a href="#versions"><small>04 A　岗位简历</small><b>FDE</b><span>突出现场判断</span></a>
-<a href="#versions"><small>04 B　岗位简历</small><b>AI 平台工程师</b><span>突出工程可靠性</span></a>
+<a href="#collect"><small>平时积累</small><b>原始素材</b><span>旧简历 · 文档 · 口述</span></a>
+<i class="next" aria-hidden="true"></i>
+<a href="#profile"><small>按项目核实</small><b>职业资产与画像</b><span>事实 · 能力 · 履历母版</span></a>
+<a href="#market"><small>了解机会</small><b>岗位资料</b><span>招聘样本 · 目标 JD</span></a>
+<i class="next" aria-hidden="true"></i>
+<a href="#market"><small>以具体 JD 为准</small><b>岗位画像</b><span>硬门槛 · 职责 · 偏好</span></a>
 </div>
-<svg class="fork merge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H56V100H0M56 50H100"/></svg>
-<a href="#practice"><small>05</small><b>面试与复盘</b><span>按岗位追问简历原句</span></a>
+<svg class="fork" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H48V100H0M48 50H100"/></svg>
+<a class="compare" href="#match"><small>先判断</small><b>逐项匹配</b><span>选材 · 证据 · 缺口</span></a>
+<i class="next" aria-hidden="true"></i>
+<a href="#versions"><small>按岗位留版本</small><b>一岗一套材料</b><span>简历 · 开场 · 项目讲法</span></a>
+<i class="next" aria-hidden="true"></i>
+<a href="#practice"><small>练习与实战</small><b>面试辅导</b><span>追问 · 复盘 · 补强</span></a>
 </div>
-<div class="feedback"><span>复盘发现证据缺口，回到原项目核实，再更新相关版本</span></div>
+<div class="feedback"><span>面试后留下问题，补到新证据再更新职业资产</span></div>
 </figure>
+
+<div class="story">
+<h3>同一个项目，怎样讲出一名软件工程师的成长？</h3>
+<p>假设我准备应聘前线部署工程师（FDE）。旧简历上只有「参与门店补货系统开发」。翻回过去几个月的材料，可以串起三段工作。</p>
+<ol>
+<li><small>01　业务落地</small><b>先把流程跑通</b><p>跟着店长走一遍报缺流程，把群里的零散留言变成能追踪处理结果的补货单。</p></li>
+<li><small>02　陪人用起来</small><b>再看人卡在哪里</b><p>陪店长试用 AI 整理报缺留言，发现「两箱」会被当成「两件」，一起定下必须人工确认的情况。</p></li>
+<li><small>03　平台复用</small><b>把共性问题做成工具</b><p>把包装规格查询和数量校验做成共用工具，供补货、盘点两个流程调用。</p></li>
+</ol>
+</div>
 
 <div class="job-notes">
 <details id="collect">
-<summary><b>01　收集素材</b><span>从三份项目记录里找出我亲手做的事</span></summary>
+<summary><b>随手交素材</b><span>今天只发一份讲稿，AI 能帮我留下什么？</span></summary>
 <div class="answer">
-<p>我把脱敏的旧简历、需求记录、代码变更和测试结果交给 AI。先按项目合并重复材料，再让它一次问一个问题。</p>
-<p><b>AI 问</b>　旧简历上写着「参与预约助手建设」。两个园区都有 301 会议室，你具体改了哪一步？</p>
-<p><b>我答</b>　我和前台确认过，同名时得先问园区。我做了目录查询、追问和预约接口对接。时间识别由同事负责。</p>
-<table><thead><tr><th>项目</th><th>我做了什么</th><th>回哪里核对</th></tr></thead><tbody>
-<tr><td>会议室预约助手</td><td>把同名房间的处理规则落实到预约流程。</td><td>需求记录、代码和回归测试</td></tr>
-<tr><td>工单分派</td><td>与值班人员梳理例外，给无法归类的工单保留人工入口。</td><td>访谈纪要和试点清单</td></tr>
-<tr><td>模型调用服务</td><td>设置请求超时和重试上限，模拟上游持续超时。</td><td>代码变更和故障测试记录</td></tr>
-</tbody></table>
-<p>在「职业发展 › 领域 › 职业能力」里，把需求澄清、接口集成和异常处理分别连回这些证据。</p>
-<a href="#career-evidence">查看技能 · 经历核验 ↗</a>
+<p><b>我说</b>　这是我带店长试用助手的讲稿，先留原文。和以前的补货项目放在一起。</p>
+<p><b>AI 处理</b>　在获准的私人工作区登记原件、时间和来源，关联已有项目。讲稿和旧简历都提到同一次试用，合并线索，保留两处出处。</p>
+<p>讲稿能说明讲了什么。要确认店长后来是否独立使用，还得找实际操作记录。今天只收材料，可以停在这里。</p>
+<a href="#career-evidence">查看技能 · 素材整理与经历核验 ↗</a>
 </div></details>
-
-<details id="base-cv">
-<summary><b>02　生成通用简历</b><span>把「参与建设」改写成可以当场解释的项目经历</span></summary>
+<details id="profile">
+<summary><b>整理职业资产</b><span>旧简历、讲稿和技术记录，怎么变成有依据的职业画像？</span></summary>
 <div class="answer">
-<p>先保留「软件工程师」这个实际职称。把自己做的事、解决的问题和验证方法写清楚，逐句核对来源。</p>
-<div class="report"><small>通用底稿节选　/　会议室预约助手</small>
-<p>负责会议室目录查询和预约接口对接。遇到同名房间时，先让用户确认园区。回归测试验证了园区未明确时系统不会提交预约。</p></div>
-<p>测试能证明提交顺序。要写「误订率下降」，还缺上线前后的实际预约数据。</p>
-<a href="#resume-review">查看技能 · 生成与复核简历 ↗</a>
-</div></details>
-
-<details id="match">
-<summary><b>03　匹配两份 JD</b><span>同一批经历，分别能回答招聘方的哪些问题？</span></summary>
-<div class="answer">
-<p>把两份 JD 原文分开保存，标明来源和日期。先看硬要求，再看加分项。只做匹配，暂时不改简历。</p>
-<table><thead><tr><th>岗位</th><th>能举证的要求</th><th>还缺什么</th></tr></thead><tbody>
-<tr><td>FDE</td><td>现场澄清需求、推动流程落地。预约和工单项目都能讲。</td><td>还缺上线效果数据。外部客户交付是加分项，内部试点不能代替。</td></tr>
-<tr><td>AI 平台工程师</td><td>接口集成、超时处理和故障测试。主讲模型调用服务。</td><td>岗位还要求大流量压测经验。现有测试没有覆盖这项。</td></tr>
+<p><b>我说</b>　把这段时间的补货材料整理一下。有冲突的先列出来，缺什么问我。</p>
+<table><thead><tr><th>回查原件</th><th>提炼为事实</th><th>支持的能力</th></tr></thead><tbody>
+<tr><td>流程图、验收单</td><td>我梳理了从报缺到确认的流程，落地到补货单。</td><td>需求分析、实施交付</td></tr>
+<tr><td>讲稿、试用记录</td><td>我与店长一起复现了「箱」和「件」的误判。</td><td>业务辅导、现场排障</td></tr>
+<tr><td>设计记录、调用日志</td><td>我负责数量校验，补货与盘点都调用了这项能力。</td><td>技术选型、平台复用</td></tr>
 </tbody></table>
-<p><b>这轮怎么选</b>　我想多做现场协作，先准备 FDE。平台岗保留为第二方向，先查有没有自己参与过的压测记录。</p>
+<p>每条事实保留出处、本人分工、验证阶段和可披露范围。核实后更新职业时间线、能力矩阵、优势与缺口、履历母版。母版留足细节，投哪一岗再决定选用哪些。</p>
+<a href="#career-evidence">查看技能 · 素材整理与经历核验 ↗</a>
+</div></details>
+<details id="market">
+<summary><b>研究目标岗位</b><span>一批 FDE 招聘信息和我真正想投的那份 JD，怎么分开用？</span></summary>
+<div class="answer">
+<p>先从招聘样本里找反复出现的要求，把它们当作选岗和准备面试的参考。选定一个岗位后，单独保留原文、来源和日期。</p>
+<div class="report"><small>模拟 JD　/　前线部署工程师</small><p>负责走访业务现场，推动 AI 工具投入使用，并将可复用能力接入平台。有外部客户交付经验优先。</p></div>
+<p>这份 JD 把现场落地和平台复用列为职责，外部交付是加分项。其他岗位出现过的要求，不能直接套到这份 JD 上。</p>
 <a href="#job-matching">查看技能 · 岗位匹配 ↗</a>
 </div></details>
-
-<details id="versions">
-<summary><b>04　一岗一版</b><span>对比两份简历的第一段，看看选材为什么不同</span></summary>
+<details id="match">
+<summary><b>先看匹配度</b><span>哪些可以重点讲，哪些还要找证据？</span></summary>
 <div class="answer">
-<div class="drafts">
-<div class="report"><small>A　/　FDE</small><p>两个园区都有 301 会议室。我与前台核对预约规则，把同名房间的处理改为先追问园区，确认后再提交预约。</p></div>
-<div class="report"><small>B　/　AI 平台工程师</small><p>为模型调用服务设置请求超时和重试上限。模拟上游持续超时，验证达到上限后服务会停止重试。</p></div>
-</div>
-<p>第一版接着讲工单分派，第二版接着讲预约接口。在「职业发展 › 作品 › 简历」保留通用稿和两个岗位版本，关键句都能查回原件。是否投递由我决定。</p>
-<a href="#resume-review">查看技能 · 生成与复核简历 ↗</a>
+<p><b>我说</b>　对照这份 JD，看看我最值得讲的经历，先别写简历。</p>
+<p><b>能讲</b>　用店长报缺的例子讲现场判断，用两个流程接入校验工具讲平台复用。用同一个问题把两段经历连起来。</p>
+<p><b>要补证</b>　试用时有人指导，店长后来能否独立完成一次补货？先回查本人操作和最终提交记录。</p>
+<p><b>需要另找案例</b>　这次服务的是内部门店。它可以说明现场协作，不能直接算作外部客户交付。</p>
+<a href="#job-matching">查看技能 · 岗位匹配 ↗</a>
 </div></details>
-
-<details id="practice">
-<summary><b>05　面试与复盘</b><span>从简历原句追问，把答不清的地方带回下一轮</span></summary>
+<details id="versions">
+<summary><b>准备一套材料</b><span>同一份事实，写在简历上、讲给面试官听有什么不同？</span></summary>
 <div class="answer">
-<p>让 AI 只读当前岗位的 JD 和简历，一次问一题，等我答完再追问。</p>
-<p><b>FDE 面试官</b>　为什么不让模型自己选一个最可能的 301？</p>
-<p><b>我</b>　两个房间都符合输入，猜错就会订到另一个园区。只有查出多个候选时，我才让系统追问。</p>
-<p><b>追问</b>　你怎么知道误订减少了？</p>
-<p><b>我</b>　测试只验证了确认园区前不会提交。我还需要对比上线前后的实际预约记录。</p>
-<p><b>换到平台岗</b>　如果所有请求同时重试，会不会让故障更严重？你用什么办法验证？</p>
-<div class="report"><small>留给下一次对话</small><p>FDE 岗回查误订记录。平台岗补一组并发重试实验，区分已有结果和实验计划。新证据核实后，只更新引用它的简历版本。</p></div>
+<div class="report"><small>简历项目段</small><p>梳理门店报缺流程并落地补货单。与店长试用 AI 助手时发现包装单位误判，负责实现数量校验，供补货与盘点流程复用。</p></div>
+<div class="report"><small>面试项目讲法</small><p>店长说「两箱」，系统却填了「两件」。模型能读出数字，但每箱多少件得查商品规格。我的选择是让 AI 提取原话，用目录校验规格，缺数据时请店长确认。后来盘点也碰到同样的问题，就接入了这套校验。</p></div>
+<p>同一岗位下保留简历、30 秒／1 分钟／3 分钟自我介绍、业务和技术两种项目讲法、面试题与追问。内部核对表把关键句连回证据。新版本单独保存，由本人审阅，不自动投递。</p>
+<a href="#resume-review">查看技能 · 简历与项目讲法 ↗</a>
+</div></details>
+<details id="practice">
+<summary><b>模拟面试与复盘</b><span>面试官一追问，才知道下次该补什么</span></summary>
+<div class="answer">
+<p><b>模拟面试官</b>　你怎么判断这个助手真的让店长少做了事？</p>
+<p><b>我答</b>　现有记录能说明我们一起跑通过流程，也能证明工具被调用。还不能说明店长独立使用时节省了多少时间。</p>
+<p><b>下一问</b>　如果只能再跟一次班，你会记录哪些步骤和时间？</p>
+<p>让 AI 一次只问一题。真面试后，把实际问题、当时的回答、面试官明确反馈和自己的判断分开。表达问题拿来重练，证据不足回去查，能力缺口列入学习计划。</p>
+<p><b>下次打开工作台</b>　「接着上次的补货项目练。我补了一份跟班记录，先看看它能支持哪句话，哪些稿子要改。」</p>
 <a href="#interview">查看技能 · 面试练习与复盘 ↗</a>
 </div></details>
 </div>
 <div class="try">
-<h3>换成你的经历，试一轮</h3>
-<div class="sample">请带我准备一轮求职。先问我想做什么工作，再从几段脱敏经历里核实个人贡献，一次问一个问题。我确认后，整理通用底稿。等我给出不同岗位的 JD，比较要求、证据和缺口，让我选方向。按选定的岗位分别改简历，保留底稿。拿简历原句模拟面试，等我作答再追问。最后列出要补的证据和下一步。示例不算我的经历，不代我投递。</div>
-<button data-copy>复制求职开场白</button>
+<h3>用自己的一段工作开始</h3>
+<div class="sample">我想长期积累自己的职业素材。先问我最近解决过什么问题，我会提供一段脱敏记录。帮我理清谁遇到什么困难、我做了什么取舍、结果怎么验证。每次只追问一个关键问题。保留原文和出处，待确认的单列。以后我给你具体 JD，再用这些事实做匹配，按需生成简历、项目讲法和面试指南。不要把示例写进我的经历。</div>
+<button data-copy>复制给 AI</button>
 </div>
 <details><summary><b>在本机核对路径</b><span>职业能力、FDE 求职和简历分别在哪一层？</span></summary>
 <div class="answer"><pre class="sample">npm run desk -- map 职业发展

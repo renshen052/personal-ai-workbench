@@ -35,7 +35,7 @@ try {
   const routes = desk("map");
   const career = routes.find((item) => item.name === "职业发展");
   console.log("从经历到面试 · 按用途查技能，不读取个人履历");
-  for (const job of ["经历核验", "简历改写", "岗位匹配", "面试准备", "面试复盘"]) {
+  for (const job of career.jobs) {
     const skill = career.jobSkills[job] ?? career.skill;
     assert.ok(example.skills[skill], job);
     console.log(job + " → " + skill);
