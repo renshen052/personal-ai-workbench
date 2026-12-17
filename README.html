@@ -72,21 +72,54 @@ aside p,.report p{margin-top:6px;max-width:60em}
 .try{padding:20px 24px;background:var(--white);border:1px solid var(--rule);border-radius:5px}
 .try .sample{padding:0;background:none}
 .note{font-size:14px;padding:16px 0 0;border-top:1px dashed var(--rule)}
-.trail{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:30px 0}
-.trail h3{margin:4px 0 6px}
-#walk .step h3 a{display:block;font:600 14px/1.7 var(--mono);text-decoration:underline;text-underline-offset:4px;margin-top:8px;color:var(--accent)}
-#walk .step h3 a:hover{color:var(--ink)}
-#walk .case-note{font-size:14px;margin-top:10px}
-#walk .dialogue{background:var(--white);border:1px solid var(--rule);border-radius:5px;padding:18px 22px}
-.dialogue p+p,#walk .try .sample{margin-top:14px}
-.dialogue b,.report b{color:var(--ink)}
-#walk .report{margin-bottom:0}
-#walk .report h3{margin-top:6px;font-size:18px}
-#walk .step table{margin:0;font-size:15px}
-#walk .step td:first-child{width:25%;font-weight:600}
+.job-map{margin:26px 0 20px;border:1px solid var(--rule);border-radius:9px;padding:22px 3% 32px;background:radial-gradient(#c0d2c2 .75px,transparent .85px) 0 0/16px 16px,#edf2e9}
+.job-map figcaption{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;letter-spacing:0;color:var(--ink);font-size:17px;margin:0 0 16px}
+.job-map figcaption span{font-weight:400;font-size:14px;color:var(--text)}
+.job-map{--branch:102px;--gap:16px}
+.job-flow{display:grid;grid-template-columns:16% 4% 16% 4% 16% 5% 18% 5% 16%;align-items:center}
+.job-flow a{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--white);border:1px solid #678a7d;border-radius:6px;height:var(--branch);text-align:center;line-height:1.5;padding:3px}
+.job-flow b{font-size:17px;margin:4px 0}
+.job-flow span{font-size:13px}
+.job-flow a:hover{color:var(--ink);outline:2px solid var(--accent);outline-offset:1px}
+.job-flow .compare{background:var(--ink);color:var(--white)}
+.job-flow .compare small{color:#ffae86}
+.job-pair{display:grid;gap:var(--gap)}
+.job-pair a{border-top:3px solid var(--accent)}
+.job-flow .next,.job-flow .fork{position:relative;height:1.5px;width:100%;background:var(--ink)}
+.job-flow .next:after,.feedback:after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);border:5px solid transparent;border-left:7px solid var(--ink);border-right:0}
+.job-flow .fork{height:calc(var(--branch) + var(--gap));overflow:visible;background:none;stroke:var(--ink);fill:none}
+.fork path{vector-effect:non-scaling-stroke;stroke-width:1.5}
+.feedback{position:relative;margin:calc((var(--branch) + var(--gap)) / -2) 8% 0;height:calc((var(--branch) + var(--gap)) / 2 + 30px);border:1.5px dashed var(--accent);border-top:none;border-radius:0 0 10px 10px;display:flex;align-items:flex-end;justify-content:center}
+.feedback span{font-size:14px;font-weight:600;line-height:1.5;text-align:center;transform:translateY(50%);padding:0 16px;background:#edf2e9;color:#963a20}
+.feedback:after{left:0;right:auto;top:0;border-left-color:var(--accent);transform:translate(-56%,1px) rotate(-90deg)}
+.job-notes .answer>a{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.drafts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.job-notes .report{margin:12px 0;padding:15px 20px}
 #walk>.try{margin-top:24px}
-#walk .sample{font-weight:600}
-#walk .try .sample{font-weight:400;color:var(--text)}
+#walk .try .sample{margin-top:14px;color:var(--text)}
+@media(max-width:1050px){
+.job-map{padding:18px 2% 32px}
+.job-flow b{font-size:15px}.job-flow span,.job-flow small{font-size:12px}
+}
+@media(max-width:880px){
+.job-map{padding:17px}
+.job-map figcaption{flex-direction:column;align-items:flex-start}
+.job-flow{display:flex;flex-direction:column;--gap:10px}
+.job-flow>a{width:88%;height:auto;min-height:60px;padding:8px;display:grid;grid-template-columns:16% 1fr 16%;gap:1px}
+.job-flow>a small{grid-row:1/3;grid-column:1}
+.job-flow>a b,.job-flow>a span{grid-column:2;margin:0}
+.job-flow .next{width:1.5px;height:19px}
+.job-flow .next:after{top:auto;bottom:0;right:auto;left:50%;transform:translate(-50%,-1px) rotate(90deg)}
+.job-flow .fork{height:28px;width:calc(50% + 5px)}
+.job-flow .fork path{transform:matrix(0,1,1,0,0,0)}
+.job-pair{grid-template-columns:1fr 1fr;width:100%}
+.job-pair a{height:auto;min-height:92px}
+.feedback{height:auto;margin:16px 0 0;border:0;display:block}
+.feedback span{display:block;padding:0;font-size:13px;transform:none}
+.feedback span:before{content:"↺　"}
+.feedback:after{display:none}
+.drafts{grid-template-columns:1fr;gap:0}
+}
 table{border-collapse:collapse;width:100%;margin:15px 0}
 th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--rule)}
 th,td{vertical-align:top;overflow-wrap:anywhere}
@@ -116,12 +149,12 @@ details[open]{background:var(--white);box-shadow:inset 3px 0 #de633d}
 #empty{padding:32px 0}footer{border-top:1px solid var(--rule);padding:25px 0 38px;font-size:14px}
 [hidden]{display:none!important}
 @media(max-width:960px){
-.hero{gap:22px}.diagram{padding:22px 14px}.diagram b{width:85%}.node span{font-size:12px}.roles{gap:18px}.facts{gap:10px}.trail{gap:18px}
+.hero{gap:22px}.diagram{padding:22px 14px}.diagram b{width:85%}.node span{font-size:12px}.roles{gap:18px}.facts{gap:10px}
 .step{grid-template-columns:26% minmax(0,1fr)}.step h3:before{display:block;margin-bottom:8px}
 }
 @media(max-width:760px){
 header{min-height:64px;flex-wrap:wrap;padding:13px 0;gap:10px}.brand{font-size:16px;gap:6px}nav{gap:14px;font-size:14px}
-.hero,.trail,.step{grid-template-columns:1fr}.hero{padding:32px 0 24px;gap:25px}.lead{font-size:16px}.facts{margin-top:18px;gap:18px}
+.hero,.step{grid-template-columns:1fr}.hero{padding:32px 0 24px;gap:25px}.lead{font-size:16px}.facts{margin-top:18px;gap:18px}
 .roles{grid-template-columns:1fr 1fr;padding:23px 0 30px}.roles p,.benefits{font-size:14px}
 .diagram{padding:18px 10px}.node{font-size:14px}.nodes{gap:6px}.loop{font-size:13px}.hub span{font-size:12px}.wire{height:24px}
 section{padding:33px 0}.try,aside,.report{padding:16px}
@@ -313,78 +346,94 @@ npm run desk -- route 摄影/街拍集</pre><button data-copy>复制命令</butt
 </section>
 
 <section id="walk">
-<div class="tag">05　/　模拟案例</div>
-<h2>软件工程师怎么准备一场 FDE 面试？</h2>
-<p class="intro">我想找前线部署工程师（FDE）的工作。手里有几版旧简历、一堆项目记录，还有一份感兴趣的岗位说明（JD）。我会先把经历核实一次，以后换岗位就从这里重新选材。</p>
-<p class="case-note">下面沿用我准备简历的方法。项目、岗位和对话均为虚构。</p>
-<div class="trail" aria-label="职业发展工作区的三个去处">
-<div><small>领域 / 职业能力</small><h3>我能证明什么</h3><p>从经历中归纳能力，每项都能查回原始材料。</p></div>
-<div><small>项目 / FDE 求职</small><h3>这份工作要什么</h3><p>按岗位保留 JD、差距、面试问题和复盘。</p></div>
-<div><small>作品 / 简历</small><h3>这次给对方看什么</h3><p>保留一份通用底稿，每个岗位另有自己的版本。</p></div>
-</div>
+<div class="tag">05　/　模拟案例 · 经历与岗位均为虚构</div>
+<h2>软件工程师如何用 AI 准备一轮求职？</h2>
+<p class="intro">我做过三个项目，想看看自己更适合前线部署工程师（FDE），还是 AI 平台工程师。先把经历核实一遍，再对照两份岗位说明（JD）选项目、改简历、练面试。</p>
 
-<div class="steps">
-<article class="step">
-<h3>收集素材，核实个人贡献<a href="#career-evidence">career-evidence ↗</a></h3>
-<p>旧简历只写了「参与 AI 会议室预约助手建设」。我把可以用的项目记录交给 AI，让它找出这句话里没讲清楚的部分。</p>
-<div class="dialogue">
-<p><b>AI</b>　有人说「帮我订明天上午十点的 301」，两个园区都有 301。你具体改了哪一步？</p>
-<p><b>我</b>　我跟前台核对过，同名房间不能直接订。我负责查会议室目录，命中多个房间就先问园区，确认后再调用预约接口。识别时间是同事做的。</p>
+<figure class="job-map">
+<figcaption>一份简历底稿，两个求职方向<span>点选各步，查看具体做法和产出</span></figcaption>
+<div class="job-flow">
+<a href="#collect"><small>01</small><b>收集素材</b><span>核实三个项目的分工</span></a>
+<i class="next" aria-hidden="true"></i>
+<a href="#base-cv"><small>02</small><b>生成通用简历</b><span>保留原职称和出处</span></a>
+<i class="next" aria-hidden="true"></i>
+<a class="compare" href="#match"><small>03</small><b>匹配两份 JD</b><span>找出优势和缺口</span></a>
+<svg class="fork" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H44M100 0H44V100H100"/></svg>
+<div class="job-pair">
+<a href="#versions"><small>04 A　岗位简历</small><b>FDE</b><span>突出现场判断</span></a>
+<a href="#versions"><small>04 B　岗位简历</small><b>AI 平台工程师</b><span>突出工程可靠性</span></a>
 </div>
-<table><thead><tr><th>原始素材</th><th>核实后留下的事实</th></tr></thead><tbody>
-<tr><td>A · 需求记录</td><td>我与前台确认了同名会议室的处理规则。</td></tr>
-<tr><td>B · 任务单和代码</td><td>我实现目录查询、园区追问和预约接口对接。同事负责时间识别。</td></tr>
-<tr><td>C · 回归测试</td><td>同名时先追问，指定园区后才提交预约。没有线上误订率数据。</td></tr>
+<svg class="fork merge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H56V100H0M56 50H100"/></svg>
+<a href="#practice"><small>05</small><b>面试与复盘</b><span>按岗位追问简历原句</span></a>
+</div>
+<div class="feedback"><span>复盘发现证据缺口，回到原项目核实，再更新相关版本</span></div>
+</figure>
+
+<div class="job-notes">
+<details id="collect">
+<summary><b>01　收集素材</b><span>从三份项目记录里找出我亲手做的事</span></summary>
+<div class="answer">
+<p>我把脱敏的旧简历、需求记录、代码变更和测试结果交给 AI。先按项目合并重复材料，再让它一次问一个问题。</p>
+<p><b>AI 问</b>　旧简历上写着「参与预约助手建设」。两个园区都有 301 会议室，你具体改了哪一步？</p>
+<p><b>我答</b>　我和前台确认过，同名时得先问园区。我做了目录查询、追问和预约接口对接。时间识别由同事负责。</p>
+<table><thead><tr><th>项目</th><th>我做了什么</th><th>回哪里核对</th></tr></thead><tbody>
+<tr><td>会议室预约助手</td><td>把同名房间的处理规则落实到预约流程。</td><td>需求记录、代码和回归测试</td></tr>
+<tr><td>工单分派</td><td>与值班人员梳理例外，给无法归类的工单保留人工入口。</td><td>访谈纪要和试点清单</td></tr>
+<tr><td>模型调用服务</td><td>设置请求超时和重试上限，模拟上游持续超时。</td><td>代码变更和故障测试记录</td></tr>
 </tbody></table>
-</article>
+<p>在「职业发展 › 领域 › 职业能力」里，把需求澄清、接口集成和异常处理分别连回这些证据。</p>
+<a href="#career-evidence">查看技能 · 经历核验 ↗</a>
+</div></details>
 
-<article class="step">
-<h3>生成一份通用简历<a href="#resume-review">resume-review ↗</a></h3>
-<p>我会先看 AI 写的项目段，逐句查回原始材料。职称保留「软件工程师」，FDE 是这次求职的目标。</p>
-<div class="report"><small>通用底稿　/　项目经历节选</small>
-<h3>软件工程师 · AI 会议室预约助手</h3>
-<p>负责会议室目录查询与预约接口对接。遇到同名会议室时，增加园区确认步骤，并通过回归测试验证提交顺序。</p></div>
-<p>第一句对应 B，第二句对应 B、C。证据编号留在自己的审查表里。测试回答不了上线后少订错了多少次，所以稿子里没有写「降低误订率」。</p>
-</article>
+<details id="base-cv">
+<summary><b>02　生成通用简历</b><span>把「参与建设」改写成可以当场解释的项目经历</span></summary>
+<div class="answer">
+<p>先保留「软件工程师」这个实际职称。把自己做的事、解决的问题和验证方法写清楚，逐句核对来源。</p>
+<div class="report"><small>通用底稿节选　/　会议室预约助手</small>
+<p>负责会议室目录查询和预约接口对接。遇到同名房间时，先让用户确认园区。回归测试验证了园区未明确时系统不会提交预约。</p></div>
+<p>测试能证明提交顺序。要写「误订率下降」，还缺上线前后的实际预约数据。</p>
+<a href="#resume-review">查看技能 · 生成与复核简历 ↗</a>
+</div></details>
 
-<article class="step">
-<h3>拿一份 JD 逐项匹配<a href="#job-matching">job-matching ↗</a></h3>
-<div class="dialogue"><small>模拟 JD　/　前线部署工程师</small><p>能走访业务现场，把模糊需求转成可验收的功能，跟踪上线效果。有外部客户交付经验优先。</p></div>
-<p>先让 AI 只做匹配。哪些已经有据可查，哪些要回去问，哪些可能得换一个项目来讲？</p>
-<table><thead><tr><th>岗位要求</th><th>手头证据</th><th>下一步</th></tr></thead><tbody>
-<tr><td>了解现场流程</td><td>A · 与前台核对规则</td><td>讲清为什么不能直接订第一个房间。</td></tr>
-<tr><td>落地并验收</td><td>B、C · 实现和测试</td><td>展示追问前后两步的结果。</td></tr>
-<tr><td>跟踪上线效果</td><td>只有测试记录</td><td>查真实使用数据，暂不写收益。</td></tr>
-<tr><td>外部客户交付<br>（加分项）</td><td>这次是内部协作</td><td>另找可举证的经历，保留这项缺口。</td></tr>
+<details id="match">
+<summary><b>03　匹配两份 JD</b><span>同一批经历，分别能回答招聘方的哪些问题？</span></summary>
+<div class="answer">
+<p>把两份 JD 原文分开保存，标明来源和日期。先看硬要求，再看加分项。只做匹配，暂时不改简历。</p>
+<table><thead><tr><th>岗位</th><th>能举证的要求</th><th>还缺什么</th></tr></thead><tbody>
+<tr><td>FDE</td><td>现场澄清需求、推动流程落地。预约和工单项目都能讲。</td><td>还缺上线效果数据。外部客户交付是加分项，内部试点不能代替。</td></tr>
+<tr><td>AI 平台工程师</td><td>接口集成、超时处理和故障测试。主讲模型调用服务。</td><td>岗位还要求大流量压测经验。现有测试没有覆盖这项。</td></tr>
 </tbody></table>
-</article>
+<p><b>这轮怎么选</b>　我想多做现场协作，先准备 FDE。平台岗保留为第二方向，先查有没有自己参与过的压测记录。</p>
+<a href="#job-matching">查看技能 · 岗位匹配 ↗</a>
+</div></details>
 
-<article class="step">
-<h3>按岗位另写一版<a href="#resume-review">resume-review ↗</a></h3>
-<p>这个岗位看重现场判断。我让 AI 保留通用稿，另写一版，把为什么要多问一句放在技术实现前面。</p>
-<div class="report"><small>FDE 岗位稿　/　同一段经历</small>
-<p>两个园区都有 301 会议室。与前台确认预约规则后，我将同名房间的处理改为先追问园区，确认后再提交预约。回归测试验证了园区未明确时不会直接提交预约。</p></div>
-<p>这一版用上了 A 里的现场约束。B、C 仍然支撑实现和验证。稿件留待本人审阅，工作台不会自动投递。</p>
-</article>
-
-<article class="step">
-<h3>模拟面试，复盘追问<a href="#interview">interview ↗</a></h3>
-<p>面试前，我让 AI 拿着这份 JD 和刚写好的简历，一次只问一题，等我回答后再追问。</p>
-<div class="dialogue">
-<p><b>面试官</b>　为什么不让模型自己选一个最可能的 301？</p>
-<p><b>我</b>　两个房间都符合输入，猜错就会订到另一个园区。我查目录，只有出现多个候选时才追问。</p>
-<p><b>面试官</b>　那你怎么知道误订减少了？</p>
-<p><b>我</b>　我能确认测试里没选园区前不会提交。线上少了多少误订，还需要核对实际预约记录。</p>
+<details id="versions">
+<summary><b>04　一岗一版</b><span>对比两份简历的第一段，看看选材为什么不同</span></summary>
+<div class="answer">
+<div class="drafts">
+<div class="report"><small>A　/　FDE</small><p>两个园区都有 301 会议室。我与前台核对预约规则，把同名房间的处理改为先追问园区，确认后再提交预约。</p></div>
+<div class="report"><small>B　/　AI 平台工程师</small><p>为模型调用服务设置请求超时和重试上限。模拟上游持续超时，验证达到上限后服务会停止重试。</p></div>
 </div>
-<div class="report"><small>面试复盘　/　留给下一次对话</small>
-<p><b>表达上</b>，先说两个园区都有 301，面试官就能听懂为什么要追问。</p>
-<p><b>证据上</b>，还缺真实使用结果。保留当时的回答，等补到证据再检查哪些简历版本需要更新。</p></div>
-<p>下次只要说「接着上次 301 的追问练。如果拿不到线上数据，我该怎么设计验证？」</p>
-</article>
+<p>第一版接着讲工单分派，第二版接着讲预约接口。在「职业发展 › 作品 › 简历」保留通用稿和两个岗位版本，关键句都能查回原件。是否投递由我决定。</p>
+<a href="#resume-review">查看技能 · 生成与复核简历 ↗</a>
+</div></details>
+
+<details id="practice">
+<summary><b>05　面试与复盘</b><span>从简历原句追问，把答不清的地方带回下一轮</span></summary>
+<div class="answer">
+<p>让 AI 只读当前岗位的 JD 和简历，一次问一题，等我答完再追问。</p>
+<p><b>FDE 面试官</b>　为什么不让模型自己选一个最可能的 301？</p>
+<p><b>我</b>　两个房间都符合输入，猜错就会订到另一个园区。只有查出多个候选时，我才让系统追问。</p>
+<p><b>追问</b>　你怎么知道误订减少了？</p>
+<p><b>我</b>　测试只验证了确认园区前不会提交。我还需要对比上线前后的实际预约记录。</p>
+<p><b>换到平台岗</b>　如果所有请求同时重试，会不会让故障更严重？你用什么办法验证？</p>
+<div class="report"><small>留给下一次对话</small><p>FDE 岗回查误订记录。平台岗补一组并发重试实验，区分已有结果和实验计划。新证据核实后，只更新引用它的简历版本。</p></div>
+<a href="#interview">查看技能 · 面试练习与复盘 ↗</a>
+</div></details>
 </div>
 <div class="try">
 <h3>换成你的经历，试一轮</h3>
-<div class="sample">我想准备一份求职简历。先问我想找什么工作，再让我选一个项目，提供一小段脱敏的原始材料。一次问一个问题，分清我做了什么、团队做了什么、结果怎么验证。我确认后，先写一份通用底稿。等我给出 JD，逐条匹配，列出缺口。经我确认再单独生成岗位版，保留底稿。最后用简历里的一句话开始模拟面试，等我回答再追问，复盘时分清表达问题和待补证据。不要把示例当成我的经历，也不要代我投递。</div>
+<div class="sample">请带我准备一轮求职。先问我想做什么工作，再从几段脱敏经历里核实个人贡献，一次问一个问题。我确认后，整理通用底稿。等我给出不同岗位的 JD，比较要求、证据和缺口，让我选方向。按选定的岗位分别改简历，保留底稿。拿简历原句模拟面试，等我作答再追问。最后列出要补的证据和下一步。示例不算我的经历，不代我投递。</div>
 <button data-copy>复制求职开场白</button>
 </div>
 <details><summary><b>在本机核对路径</b><span>职业能力、FDE 求职和简历分别在哪一层？</span></summary>
@@ -434,7 +483,14 @@ function jump(){
  query.value='';pick(blocks.indexOf(d.closest('article'))+1);d.open=true;d.scrollIntoView({block:'start'});
 }
 window.addEventListener('hashchange',jump);
-all('#walk .step a').forEach(a=>a.onclick=()=>{if(location.hash===a.hash)jump()});jump();
+all('.job-flow a').forEach(a=>a.onclick=e=>{
+ e.preventDefault();
+ const panel=$(a.hash);
+ all('.job-notes details').forEach(d=>d.open=d===panel);
+ panel.querySelector('summary').focus({preventScroll:true});
+ panel.scrollIntoView({block:'nearest'});
+});
+all('.job-notes a').forEach(a=>a.onclick=()=>{if(location.hash===a.hash)jump()});jump();
 all('[data-copy]').forEach(b=>{
  const initial=b.textContent;
  b.onclick=async()=>{
