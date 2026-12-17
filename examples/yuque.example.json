@@ -1,0 +1,10 @@
+{
+  "owner": { "yuqueLogin": "sample-user" },
+  "yuque": {
+    "adapter": ".local/yuque-adapter.mjs",
+    "baseUrl": "https://www.yuque.com",
+    "books": {
+      "personalWorkbench": { "id": 101, "slug": "demo-book", "name": "示例私有库", "visibility": "private", "writePolicy": "append" }
+    }
+  }
+}

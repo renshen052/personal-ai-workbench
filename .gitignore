@@ -1,0 +1,15 @@
+/个人空间/
+/.local/
+/private/
+/.cc-connect/
+.env
+.env.*
+*.log
+*.sqlite*
+*.db
+*.pem
+*.key
+*.toml
+*.local.json
+node_modules/
+.DS_Store

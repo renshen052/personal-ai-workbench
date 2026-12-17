@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/recall-document.schema.json",
+  "title": "Rebuildable Recall Document",
+  "type": "object",
+  "required": ["sourceType", "sourceId", "title", "body", "sourceUrl"],
+  "properties": {
+    "sourceType": { "type": "string", "minLength": 1 },
+    "sourceId": { "type": ["string", "integer"] },
+    "title": { "type": "string", "minLength": 1 },
+    "body": { "type": "string", "minLength": 1 },
+    "sourceUrl": { "type": "string", "format": "uri" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "validity": { "enum": ["current", "superseded", "unknown"] },
+    "activationScope": { "enum": ["explicit_only", "current_project", "global_recall"] },
+    "sensitivity": { "enum": ["private", "restricted", "shareable"] }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,20 @@
+{
+  "name": "personal-ai-workbench",
+  "version": "0.1.0",
+  "description": "本地优先的个人 AI 工作台骨架",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "setup": "node scripts/desk.mjs home",
+    "desk": "node scripts/desk.mjs",
+    "demo": "node scripts/demo.mjs",
+    "action": "node scripts/action-kernel.mjs",
+    "recall": "node scripts/recall-runtime.mjs",
+    "runtime:backup": "node scripts/runtime-maintenance.mjs backup",
+    "runtime:restore-drill": "node scripts/runtime-maintenance.mjs restore-drill",
+    "sync:yuque": "node scripts/sync-selected.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate.mjs"
+  }
+}

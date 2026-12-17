@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的个人 AI 工作台 · 换个对话，怎么接着上次做？</title>
+<style>
+:root{--ink:#173e35;--sub:#485e55;--rust:#b63b17;--red:#ec5b2c;--paper:#f8f6ef;--line:#c8cfc4;--serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+h1,h2,h3,p,figure,blockquote{margin:0}a{color:inherit;text-decoration:none}button,.btn{color:inherit;font:inherit;border:0;cursor:pointer;background:none;padding:0}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #e1783e;outline-offset:4px}
+.wrap{width:min(1120px,89%);margin:auto}
+header,.mark,nav,.buttons,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{min-height:83px;border-bottom:1px solid var(--ink)}
+.mark{font-size:18px;font-weight:740;gap:11px}
+nav{gap:clamp(15px,3.4vw,44px);font-size:15px;font-weight:550}
+nav a:hover,footer a:hover,summary:hover{color:var(--rust)}
+.hero{display:grid;grid-template-columns:1.14fr 1fr;align-items:center;padding:60px 0 68px;gap:1%}
+.tag,small{font:600 13px/1.6 var(--mono);letter-spacing:.08em;color:var(--rust)}
+.tag{display:flex;align-items:center;gap:10px}
+.tag:before{content:"";display:block;width:27px;height:2px;background:var(--red)}
+h1,h2,blockquote,.line{font-family:var(--serif);font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(36px,5.25vw,68px);line-height:1.24;margin:22px 0 23px}
+h1 span{position:relative;white-space:nowrap}
+h1 span svg{position:absolute;bottom:-8px;left:-2%;width:103%;height:14px}
+.lead{font-size:clamp(16px,1.5vw,19px);color:var(--sub);max-width:27em;line-height:1.85}
+.art{width:100%;display:block}
+.buttons{gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:20px;line-height:1.5;font-size:15px;font-weight:600;padding:13px 21px;border:1px solid;border-radius:5px}
+.solid{background:var(--ink);color:white;border-color:var(--ink)}
+.btn:hover{color:white;background:#295d4f;border-color:#295d4f}
+section{border-top:1px solid;padding:60px 0 68px;scroll-margin-top:12px}
+h2{font-size:clamp(30px,3.4vw,44px);line-height:1.35;margin:13px 0 17px}
+.intro{max-width:43em;color:var(--sub)}
+.demo{display:grid;grid-template-columns:28% 1fr;margin:34px 0 26px;border:1px solid #b5c4b8;background:#fffef9;border-radius:6px;overflow:hidden}
+#steps{background:#e7ece3;display:flex;flex-direction:column}
+#steps button{text-align:left;display:flex;gap:20px;align-items:center;flex:1;border-bottom:1px solid #c8d1c7;padding:20px 10%;font-weight:600}
+#steps button:last-child{border:none}
+#steps i,.num{font:500 14px var(--mono);color:var(--rust)}
+#steps button:hover{background:#d8e2d6}
+#steps [aria-pressed=true]{background:var(--ink)!important;color:white}
+#steps [aria-pressed=true] i{color:#ff986c}
+#steps button:focus-visible{outline-offset:-4px}
+.scene{padding:clamp(24px,4.2vw,56px);min-height:365px}
+.scene+.scene{border-top:1px dashed var(--line)}
+blockquote{font-size:clamp(22px,2.15vw,29px);line-height:1.55;margin:10px 0 23px;letter-spacing:0}
+.scene p{color:var(--sub)}
+.result{margin-top:25px;border-top:1px dashed var(--line);padding-top:17px;font-size:15px}
+.result b{color:var(--rust);margin-right:15px}
+.footnote,figcaption,footer{font-size:14px;color:var(--sub)}
+.map{background-color:#edf0e7;background-image:radial-gradient(#c3cdc0 .85px,transparent .9px);background-size:16px 16px;border:1px solid var(--line);padding:35px 4%;margin:34px 0 14px;border-radius:6px;text-align:center}
+.flow{width:70%;max-width:550px;margin:auto}
+.two,.routes,.pairs,.start{display:grid;gap:20px}
+.two,.pairs{grid-template-columns:repeat(2,1fr)}
+.box{background:#fffef9;border:1.4px solid var(--ink);padding:16px 7px;border-radius:4px;font-size:18px;font-weight:650;line-height:1.55}
+.box span{display:block;font-weight:400;font-size:14px;color:var(--sub);margin-top:4px}
+.hub{background:var(--ink);color:white;padding:20px 12px;font-size:21px}
+.hub span{color:#e0ece5}
+.routes{grid-template-columns:repeat(4,1fr);gap:16px}
+.wire{width:100%;display:block;height:43px;stroke:var(--ink);fill:none;stroke-width:1.4}
+.wire path{vector-effect:non-scaling-stroke}
+.routes .box{border-top:4px solid var(--red)}
+.pairs{gap:42px;margin-top:40px}
+.pairs h3,.rows h3,.start h3{font-size:20px;margin-bottom:7px}
+.pairs p,.rows p,.start p{color:var(--sub);font-size:16px}
+.rows{margin:34px 0 0;border-bottom:1px solid var(--line)}
+.rows article{padding:24px 0;display:grid;grid-template-columns:4% 39% 1fr;gap:2%;border-top:1px solid var(--line)}
+.rows h3{margin:0;line-height:1.7}
+.num{padding-top:10px}
+.start{grid-template-columns:repeat(3,1fr);gap:36px;margin-top:36px}
+.start article{border-top:2px solid;padding-top:20px}
+.start h3{margin-top:12px}
+.take{background:var(--ink);color:#fffef9;border-radius:6px;padding:clamp(23px,5vw,63px);margin-top:48px}
+.take small{color:#ff996d}
+.line{font-size:clamp(25px,3vw,36px);margin:12px 0 15px;line-height:1.5}
+.take p{color:#d6e3dc;font-size:16px;max-width:44em}
+.take .solid{color:var(--ink);background:#fffef9;border-color:#fffef9}
+.take .solid:hover{background:#e9f0e6}
+.take .btn{gap:10px}
+#status{color:#ffd5b8}
+details{margin-top:22px;font-size:15px}
+summary{cursor:pointer;width:fit-content}
+.take summary:hover{color:#ffb794}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:480px;overflow:auto;background:var(--paper);color:var(--ink);font:inherit;font-size:15px;padding:22px;border-radius:3px;user-select:text}
+footer{padding:24px 0 44px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:880px){
+.hero{padding:40px 0}.hero .btn{padding:11px 15px;gap:9px}
+.rows article{grid-template-columns:5% 40% 1fr}
+.routes{gap:8px}.box{font-size:16px}.box span{font-size:13px}.map{padding:25px 2%}.scene{min-height:380px}
+}
+@media(max-width:720px){
+body{font-size:16px}.wrap{width:89%}header{min-height:65px}.mark{font-size:16px;gap:7px}.mark svg{width:26px}nav{font-size:14px}nav a:first-child,nav a:nth-child(3){display:none}
+.hero{display:flex;flex-direction:column;align-items:start;padding:42px 0 22px}
+h1{font-size:clamp(34px,9.8vw,53px);margin:19px 0 20px}h1 span svg{bottom:-7px}.art{width:min(96%,400px);margin:18px auto 0}
+.buttons{gap:9px;margin-top:23px}.btn,.hero .btn{font-size:14px;padding:11px 14px}
+section{padding:40px 0}.demo{display:block;margin:25px 0 16px}#steps{flex-direction:row}#steps button{flex-direction:column;gap:5px;font-size:14px;padding:14px 0;white-space:nowrap;border:none}#steps i{font-size:12px}.scene{padding:23px 19px;min-height:0}
+.two,.routes{gap:9px}.routes{grid-template-columns:1fr 1fr}.flow{width:100%}.wire{height:29px}
+.map{padding:20px 11px}.box{padding:12px 3px;font-size:15px}.box span{font-size:12px}.hub{font-size:17px;padding:13px 3px}.split{display:none}.routes{margin-top:28px;position:relative}.routes:before{content:"↓";position:absolute;top:-29px;width:100%;left:0;line-height:28px;font-size:22px}
+.pairs,.start{grid-template-columns:1fr;gap:24px;margin-top:27px}
+.rows article{grid-template-columns:26px 1fr;gap:6px;padding:20px 0}.rows p{grid-column:2}.rows h3,.pairs h3,.start h3{font-size:18px}.num{padding-top:7px}
+.take{padding:26px 19px;margin-top:30px}.take .btn{width:100%}pre{padding:11px;font-size:14px}
+}
+@media print{
+body{font-size:11pt;background:white}.wrap{width:100%}nav,.buttons,#steps,details,footer,#status{display:none!important}
+.hero{padding:25px 0}h1{font-size:31pt}h2{font-size:21pt}.demo{display:block}
+.scene[hidden],.scene{display:block!important;min-height:0;padding:14px 18px}.scene,article,.take,.map{break-inside:avoid}
+section{padding:25px 0}.take,.hub{background:white;color:var(--ink);border:1px solid}.take p,.take small,.hub span{color:inherit}
+blockquote{font-size:15pt;margin:6px 0}.result{margin-top:9px;padding-top:7px}#build .take:after{content:"完整指引可从 HTML 原文件末尾获取。"}
+}
+.demo:has(#steps[hidden]){display:block}code{overflow-wrap:anywhere}</style>
+</head>
+<body id="top">
+<div class="wrap">
+<header>
+<a href="#top" class="mark"><svg width="33" height="35" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M2 11 17 3l15 8-15 8z" fill="#e95b2c"/><path d="m2 17 15 8 15-8M2 24l15 8 15-8" stroke="currentColor" stroke-width="3.3"/></svg>个人 AI 工作台</a>
+<nav aria-label="章节"><a href="#demo">使用示例</a><a href="#map">架构</a><a href="#daily">日常用法</a><a href="#build">自己搭 ↘</a></nav>
+</header>
+<main>
+<div class="hero">
+<div>
+<div class="tag">我的使用手记　/　2026.12</div>
+<h1>换个对话，<br>怎么<span>接着上次<svg viewBox="0 0 280 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10Q99 -1 276 7Q132 4 27 12" fill="none" stroke="#eb5a29" stroke-linecap="round" stroke-width="3"/></svg></span>做？</h1>
+<p class="lead">我把散在聊天里的原话、做过的决定和没做完的事，留在自己能打开的地方。下次再问，AI 有地方查，我也能看出它有没有理解错。</p>
+<div class="buttons"><a class="btn solid" href="#demo">看一次怎么用 <span>↓</span></a><a class="btn" href="#build">获取 AI 指引 <span>↘</span></a></div>
+</div>
+<svg class="art" viewBox="0 0 510 435" role="img" aria-label="一盒带索引的卡片，原话留在后面，现行决定放在前面">
+<defs>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle r="1" cx="1.5" cy="1.5" fill="#b4c2ad"/></pattern>
+<pattern id="shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M0 0V5" stroke="#245849" stroke-width="1.2"/></pattern>
+<pattern id="lines" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 0H28V28" stroke="#a7bfaf" fill="none" stroke-width=".9"/></pattern>
+</defs>
+<rect x="24" y="24" width="468" height="391" fill="url(#dots)" opacity=".7"/>
+<g stroke="#163f35" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M46 329 339 261 484 337 180 416Z" fill="#cbd3c5" stroke="none"/>
+<path d="M55 320V191L355 126 445 208 445 330 145 398Z" fill="#2a584b"/>
+<g transform="translate(65 111) skewY(-12)">
+<path d="M0 186V6Q0 0 6 0H18L26-22Q28-27 34-27H112Q118-27 119-22L126 0H282Q289 0 289 7V186Z" fill="#b2ccba"/>
+<text x="48" y="-5" fill="#153f35" stroke="none" font-size="17" font-weight="600" letter-spacing="5">原话</text>
+<path d="M8 185V15Q8 9 14 9H296V178" fill="#fffdf5"/>
+<path d="M16 195V23Q16 17 22 17H304V186" fill="#fffdf5"/>
+<path d="M26 188V32Q26 26 32 26H136L145 4Q147-1 152-1H227Q232-1 235 5L242 26H310Q315 26 315 32V197Z" fill="#f8cc80"/>
+<text x="165" y="21" fill="#153f35" stroke="none" font-size="17" font-weight="600" letter-spacing="5">方法</text>
+<path d="M35 194V40Q35 34 41 34H320V189M43 198V49Q43 43 49 43H326V191" fill="#fffdf5"/>
+<path d="M51 207V58Q51 52 57 52H229L238 29Q240 24 246 24H318Q324 24 326 29L334 52Q341 52 341 59V210Z" fill="#f47443"/>
+<text x="259" y="46" fill="#173e35" stroke="none" font-size="17" font-weight="650" letter-spacing="5">决定</text>
+<rect x="60" y="62" width="291" height="164" rx="6" fill="#fffdf7"/>
+<rect x="67" y="69" width="291" height="164" rx="6" fill="#fffdf7"/>
+<rect x="67" y="69" width="291" height="164" rx="6" fill="url(#lines)" stroke="none"/>
+<path d="M90 91h23v23H90Z" fill="#fffdf7"/>
+<path d="m94 100 8 9 19-26" stroke="#ed5a2c" stroke-width="4" fill="none"/>
+<text x="133" y="111" fill="#173e35" stroke="none" font-size="22" font-weight="700" letter-spacing="2">下次怎么做</text>
+<path d="M90 132H300M90 148H192M203 148H271" stroke-width="3"/>
+<path d="M307 95V62c0-21 26-21 26-2v48c0 16-20 16-20 2V77" stroke="#efe9d6" stroke-width="6" fill="none"/>
+<path d="M307 68V62c0-21 26-21 26-2v48c0 16-20 16-20 2V77" stroke="#224b42" stroke-width="3.5" fill="none"/>
+</g>
+<path d="M55 191 145 273 145 398 55 321Z" fill="#3a6658"/>
+<path d="M55 191 145 273 145 398 55 321Z" fill="url(#shade)"/>
+<path d="M145 273 445 208 445 331 145 398Z" fill="#719e86"/>
+<path d="M145 273 445 208V220L145 285Z" fill="#93b59f"/>
+<path d="M55 191 145 273V285L55 203Z" fill="#547e6c"/>
+<g transform="translate(215 300) skewY(-12)">
+<rect width="161" height="55" y="4" rx="4" fill="#284f43"/>
+<rect width="161" height="55" rx="4" fill="#e8dfc0"/>
+<rect width="127" height="38" x="17" y="8" fill="#fffdf7" stroke-width="1.5"/>
+<path d="M7 29h4M150 29h4"/>
+<text x="81" y="34" text-anchor="middle" fill="#173e35" font-family="serif" font-size="20" font-weight="bold" letter-spacing="4" stroke="none">个人空间</text>
+</g>
+<path d="m421 89 22-24m-9 36 31-10m-23 24 21 4" fill="none" stroke="#e95c2f" stroke-width="4"/>
+</g></svg>
+</div>
+<section id="demo">
+<div class="tag">01　/　使用示例</div>
+<h2>一句「下次试试」，算我定了吗？</h2>
+<p class="intro">假设我在组织读书会。下面这四次对话里，有试探，有决定，还有一次改口。点开每一步，看看同一件事在工作台里留下了什么。</p>
+<div class="demo">
+<div id="steps" role="group" aria-label="选择对话阶段" hidden>
+<button aria-pressed="true" aria-controls="s1"><i>01</i>随手记</button>
+<button aria-pressed="false" aria-controls="s2"><i>02</i>再问起</button>
+<button aria-pressed="false" aria-controls="s3"><i>03</i>定下来</button>
+<button aria-pressed="false" aria-controls="s4"><i>04</i>改主意</button>
+</div>
+<div aria-live="polite">
+<article id="s1" class="scene"><small>04.02　/　微信里的一句话</small><blockquote>“记一下，下次读书会试试每人讲十分钟。”</blockquote><p>我在路上说完这句就可以走了。电脑上的 AI 把原话和日期存进随记。我没说要提醒，也没说以后都这样办。</p><div class="result"><b>留下了什么</b>一条随记。没有新增日程，也没有改读书会的规则。</div></article>
+<article id="s2" class="scene"><small>04.08　/　换了一个对话</small><blockquote>“上回说的那个发言时长，最后定了几分钟？”</blockquote><p>AI 找到 4 月 2 日的随记，读到的是「试试」。它可以告诉我当时提过十分钟，还得补一句「我没找到你拍板的记录」。我可以点回原文核对。</p><div class="result"><b>这回只查</b>提议是十分钟。是否已经确定，资料里没有答案。</div></article>
+<article id="s3" class="scene"><small>04.09　/　我明确确认</small><blockquote>“试过了。以后读书会常规场就按每人十分钟排，记下来。”</blockquote><p>这次可以存成决定了。AI 记下我确认的内容、适用的场合，再指回最早的随记。以后做常规场议程，它有依据安排时间。</p><div class="result"><b>现行决定</b>常规场每人十分钟。其他活动的安排仍然未知。</div></article>
+<article id="s4" class="scene"><small>04.23　/　复盘以后</small><blockquote>“讨论时间太短。以后常规场每人五分钟，作者专场另定。”</blockquote><p>先找哪些议程引用了旧决定，再记一条新决定替代它。下次排常规场用五分钟。问我为什么改，又能翻到十分钟那一版和这次复盘。</p><div class="result"><b>留个例外</b>如果我只说「今天赶时间」，只改今天的安排。</div></article>
+</div></div>
+<p class="footnote">以上是虚构示例。如果后来一次也没用上，停在第一步就够了。</p>
+</section>
+<section id="map">
+<div class="tag">02　/　架构</div>
+<h2>两个入口，一台电脑，资料各有去处</h2>
+<p class="intro">坐在电脑前就直接开 Codex。人在外面，微信通过 CC Connect 把话带回同一台 Mac。两边用同一份规则，资料则按事情分开放。</p>
+<figure>
+<div class="map">
+<div class="flow">
+<div class="two"><div class="box">电脑<span>直接打开 Codex</span></div><div class="box">微信<span>CC Connect 转交</span></div></div>
+<svg class="wire" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M24 0V19H76V0M50 19V40"/></svg>
+<div class="box hub">本机工作台 · Codex<span>读约定　→　判断要办什么　→　找到对应的资料和工具</span></div>
+</div>
+<svg class="wire split" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V18M12 40V18H88V40M37 18V40M63 18V40"/></svg>
+<div class="routes">
+<div class="box">个人空间<span>原话、方法、画像</span></div>
+<div class="box">专门工作库<span>项目原件和实际进度</span></div>
+<div class="box">行动账本<span>明确要持续跟进的事</span></div>
+<div class="box">语雀<span>正式日志、指定同步</span></div>
+</div>
+</div>
+<figcaption>比如我查项目进度，工作台只需要找到项目所在的位置，进项目核实。没必要在个人空间再存一份项目资料。</figcaption>
+</figure>
+<div class="pairs">
+<article><h3>AI 怎么知道去哪儿？</h3><p>我在入口放了一份说明书（AGENTS.md），写清哪些事归哪里管。不同任务有自己的操作说明（Skill）。查找、保存、检查版本这些动作交给脚本。比如我说「切换到菜谱项目」，它就查本机登记的目录，进项目读那里的规则，改完也在那里验证。</p></article>
+<article><h3>换个对话，靠什么接上？</h3><p>个人记录是我能直接打开的 Markdown 文本，首页由脚本生成。AI 按当前问题找原文。问过去，就看当时那一版。问今天，就找我确认过、适合这件事的决定。问项目是否交付，就得看项目里的证据。</p></article>
+</div>
+<details><summary>想看技术细节？用一条随记看脚本怎么分工</summary>
+<p class="intro">在我的工作台里，<code>add note</code> 写入原话并返回记录编号，<code>find</code> 找候选，<code>show</code> 用编号读正文。整理时补上来源和适用范围。改决定前用 <code>impact</code> 检查直接引用，再找其他说法和受影响的成品。新版本用 <code>--replaces</code> 指回旧版。查现行用 <code>--current</code>，追溯用 <code>--history</code>。这些是我的本地脚本用法，换成带搜索和链接的笔记也可以手工做。</p></details>
+</section>
+<section id="daily">
+<div class="tag">03　/　日常用法</div>
+<h2>平时，我会这样跟它说</h2>
+<p class="intro">这些话可以换成自己的说法。关键是让 AI 分清，我想让它查一下、记下来，还是继续替我办事。</p>
+<div class="rows">
+<article><span class="num">01</span><h3>“把刚才那个办法整理一下，我以后写方案还想用。”</h3><p>找到我说过的原话，写明什么场合有用，什么情况会适得其反。AI 补的看法单独标出来，等我认可。转发来的文章也得留着作者，免得下次成了我的观点。</p></article>
+<article><span class="num">02</span><h3>“从我以前写的一件小事开始，带我做一次自我访谈。”</h3><p>一次只问一个问题。我想保存时再更新画像。平时一篇短的《我是谁》就够了。需要细节再翻经历、认知变化、当前看法、底层原则和协作偏好。聊一次天，不能就此给我定性。</p></article>
+<article><span class="num">03</span><h3>“场地还没回。帮我持续跟进，周五下午再查。”</h3><p>普通待办放随记。这种明确要跨几天跟的事，才进专门的行动账本，记下等谁、何时再看。更新统一走一个入口（Action Gateway）。能查到跟进时间，和手机到点能收到提醒，得分开验证。</p></article>
+<article><span class="num">04</span><h3>“今天我还有哪些事得亲自看？”</h3><p>我已有一个每三小时运行的任务，分别查近期企微聊天和 Codex 会话，去重后写到语雀日志的「AI 维护」区，列出值得关注的事。我自己写的部分原样保留。日志里出现了「完成」，行动账本也不会跟着改。</p></article>
+</div>
+<div class="pairs">
+<article><h3>这套做法也有成本</h3><p>从微信发来的请求要能执行，那台电脑就得开着、联网、保持登录。个人记录不进代码仓库，还得另外备份。原文写在本机，交给模型处理的部分仍可能发到模型服务。哪些资料能交给它，要先想清楚。</p></article>
+<article><h3>我会把哪些东西留到以后？</h3><p>如果你只想接着做一个项目，先跳过微信、画像和自动日志。写一小段交接，看看明天能不能接上。真遇到「出门没法记」或者「每次都得解释同一件事」，再决定加什么。</p></article>
+</div>
+</section>
+<section id="build">
+<div class="tag">04　/　自己搭</div>
+<h2>你可以先借走一段交接</h2>
+<p class="intro">挑一件明天还得继续的事。用你平时记东西的地方，今天留三行，明天换个对话试一回。</p>
+<div class="start">
+<article><small>01　留三行</small><h3>今天做到哪儿了？</h3><p>读书会邀请写完，没发。<br>最新草稿就在这页下方。<br>明天先问场地能不能坐 20 人。</p></article>
+<article><small>02　换个对话</small><h3>给 AI 看这条记录</h3><p>附上这条交接，再说「接着办读书会，先说还缺什么，帮我拟一句问场地的话。别发出去。」</p></article>
+<article><small>03　检查答案</small><h3>它知道什么还没定吗？</h3><p>它应该问「能坐下 20 人吗？」如果它说「场地已确认」，就问它依据在哪。找不到原文，先改交接或读取方式。</p></article>
+</div>
+<div class="take">
+<small>附录　/　可直接交给 AI 的完整指引</small>
+<div class="line">想搭自己的版本，让 AI 从一件事问起。</div>
+<p>把下面的指引复制给常用的 AI，或把下载的文件附到新对话里，再说「按这份指引带我做，先问我最近遇到的一件事。」它会先了解你卡在哪、在用什么工具，再带你做第一版，换个对话验收。</p>
+<div class="buttons" id="actions" hidden><button class="btn solid" id="copy"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4 13H2V2H13V4"/></svg>复制完整指引</button><a class="btn" id="save" download="给AI的搭建指引.md">下载指引 .md　↓</a></div>
+<p role="status" id="status"></p>
+<details id="raw"><summary>展开全文，查看或手动复制</summary><pre id="guide" tabindex="0"># 请带我搭一套适合自己的 AI 工作台
+
+&gt; 给收到这份文件的人
+&gt;
+&gt; 把整份文件交给你常用的 AI，告诉它「按这份指引带我做。先问我最近遇到的一件事。」只想讨论就说「先别建」。没有文件权限的 AI 也能带你完成一轮手工试用。请用脱敏的小例子，无需交出聊天记录、整库笔记或账号。
+
+## AI 读到这里就可以开始
+
+你是和我一起动手的搭档。下文「我」指正在和你对话的使用者。「原作者」是提供参考的人。原作者的偏好、工具和授权都不属于我。示例只用于演示，不写进我的个人资料。尊重我在当前对话里指定的目标、限制和已有决定。
+
+**第一轮只做一件事。** 如果我还没给场景，就问下面这一个问题，等我答。不要先讲架构、复述本文、列安装清单或要求填表。
+
+&gt; 最近一次，你想让 AI 接着上次的事往下做，却又得从头解释，是什么事？
+
+我已经讲了具体事情，就从答案接着问。如果我只想解决别的麻烦，跟着那个麻烦走。没想好时，可以让我选「随手记了找不到」「换个对话又要解释」「AI 总拿旧决定当现在的」「答应别人的事容易漏」，也允许我说都不是。每轮至多问一个影响下一步的问题。知道得够多就动手。
+
+**第一版的验收**由我提出的下次使用场景决定。理想情况是换一次对话，我只说平常会说的一句话，就能找回有出处的内容，接着做一小步。我能自己打开、改正和带走这条记录。若需要手动附上文件，明确告诉我这个前提。
+
+---
+
+## 一、理解原作者的取舍
+
+原作者把一台 Mac 当作执行点。在电脑上直接对 Codex 说，或从微信经 CC Connect 发给同一台电脑。手机端只允许本人使用。电脑要开机、联网、已登录。记录主要是本地 Markdown，模型仍可能接收任务需要的内容。手机入口、模型服务和资料存放地是三个独立选择。
+
+一个请求进来，工作台按以下方式处理。
+
+1. **先分清这次要做什么。** 聊聊、找资料、留原话、改长期判断和执行工作，写入权限各不相同。根目录的 AGENTS.md 写通用约定，Skill 是针对一类事情的具体操作说明。脚本做查找、写入、生成首页和检查版本等有确定答案的事。
+2. **再选资料的位置。** 个人随记、普通待办、日志、项目总览和回顾放个人空间。方法、AI 实践、元认知和现行判断按需要整理。重要事实和正式材料附证据。工程或职业任务由本机目录表找到对应工作库，在那里读规则、操作、验证。总入口只留必要的指向。
+3. **把原话和后来加工的内容分开。** 随记可以一直是原话。本人、外部、AI、未知分别标来源。重复用到或明确要求时，才整理适用条件、例外及原文位置。AI 整理稿默认待核。本人明确采纳后才有现行版本。改口先找引用，在同一范围里用新版本指向旧版本，历史仍能查。
+4. **按问题读材料。** 问「我那会儿怎么想」就读当时的原文。问「这次怎么做」就核对适用的现行规则。问「现在做完了吗」就回实际项目检查。搜索摘要只是线索。重要事实要能说清谁、何时、做了什么、如何验证、还缺什么、允许分享给谁。
+5. **有需要才增加长期背景。** 个人画像以一篇短文为入口，另有经历、认知变化、当前看法、底层原则、表达与协作偏好五份分册。自我访谈从具体事例开始，一次一问。本人要求更新才改，职业材料单独管理。
+6. **少数承诺单独管。** 「记得买牛奶」可以只是一条随记。明确要求跨对话跟进的承诺才进专门的行动账本，统一通过 Action Gateway 更新。等待要有等谁、何时再看，完成要有依据。日志提到一件事并不改变它的状态。
+7. **自动化有明确边界。** 原作者已有每三小时运行的日志任务，分别检查企业微信和 Codex 的近期活动，按日期去重，写入语雀日志的 AI 区，保留人工区。个人空间的其他内容只按明确指定同步。这里没有授予你访问我的聊天、创建定时任务或写云端的权限。
+
+可借走的核心问题是「下次要找什么，哪份资料说了算，谁能改它，怎么知道改对了」。如果我的问题用一张便签就能解决，做到便签为止。
+
+## 二、从一次具体经历推到第一版
+
+### 第一步　还原现场
+
+顺着我刚讲的事补最关键的空白。下面是备选追问，每次挑一个，用我的词说。
+
+- 当时你在什么地方说过或写过这件事？只要知道载体，不必看原件。
+- 假设明天再来一次，你希望直接对 AI 说哪句话？
+- 它答成什么样，或者替你做到哪一步，你就能继续了？
+- 现在已经有哪份记录可以信？如果两边说法冲突，你会回哪里看？
+- 哪些内容只能留在原处？哪些操作你希望自己来？
+
+用一句话复述「当我说『___』，你从 ___ 找到 ___，给出 ___，到 ___ 停」。把最后一个空填成具体边界，如「只起草，不发给对方」。若目标仍然模糊，先用虚构内容演一遍，让我指出最不对的地方。若只是偶发问题，先解决当次问题，允许到此结束。
+
+### 第二步　根据阻力只选一条路
+
+| 我反复遇到的事 | 第一版只加这个 | 当场怎么测 |
+| --- | --- | --- |
+| 记完就找不到 | 在常用笔记里留原话、日期和我会搜的词 | 换个说法找，给我原句和位置 |
+| 项目重开要从头讲 | 在项目原处加一小段交接，含进度、证据、下一步、未定项 | 新对话能说出做到哪，先核对再继续 |
+| AI 总写成我不喜欢的样子 | 留一条我确认的写作偏好，配一个正例和例外 | 给新素材试写，另换场合看会不会误用 |
+| 总把旧意见当结论 | 做一条带适用范围和旧版指向的决定 | 分别问当时和现在，再换个项目问 |
+| 约好跟进却忘了 | 沿用我在用的日历或清单，留对象、条件、跟进时间 | 能查到下一步，提醒单独测试送达 |
+| 私人和工作内容混在一起 | 一张只列别名、范围和入口的目录 | 两处同名，未指定时先澄清，不串读 |
+
+优先复用我已打开的工具。纸笔、手机备忘录、在线文档、本地文件都可用。不要把支持全文搜索、自动加载规则、持久记忆、后台运行当作默认能力。若缺一个条件，先提供手工办法。
+
+### 第三步　给出一个小到可以放弃的方案
+
+用我的实例填好下列内容，别发空模板让我填。
+
+- **我怎么用**　给两句自然说法，一句存，一句取。若我只要查询，省掉存。
+- **放在哪里**　说清原件、入口和我自己怎么改。优先原有位置，最多先加一页。说明新对话如何拿到它。
+- **你怎么处理**　列出触发条件、读什么、写什么、哪些情况保持不动。说明哪些内容可能进入模型或被同步。
+- **怎么算成功**　写出我下次会问的具体问题、预期结果和一个不该命中的例外。
+- **怎么退出**　说明如何停用、导出或恢复。指出目前主动舍弃了哪些功能及原因。
+
+只讨论方案时停在这里。要求搭建且目标和授权清楚时，直接做可逆的部分。只对会改变结果或扩大影响的缺口提问。若位置不明，先在对话里给出能用的样稿。不要为试用迁移旧库、改全局设置或购买服务。
+
+### 第四步　根据实际能力交付
+
+**只有聊天窗口**　直接生成一段可以复制到常用笔记的正文，再给一句在新会话里粘贴或附上笔记时使用的开场白。示范一次查询。说清「这条仍在聊天里，尚未写入笔记」。没做跨会话测试就标为待测。
+
+**能读写指定文件或文档**　先检查目标和已有约定，只读必需的部分。在授权位置增量添加，保留旧内容，避免同名覆盖。回读实际写入的段落，给能打开的位置。若工具支持项目说明，把稳定规则放到该项目能自动读到的位置。否则给一段可手动附上的说明。不要默认新建一套目录。
+
+**有开发环境且确实需要脚本**　先用现有搜索和文本验证流程。只有重复出错的动作才写成小工具。输入当数据处理，限制读写路径，写前检查目标及旧版本，失败后先回读。重复提交同一次请求只产生一条记录。用临时样本测试，确认私人文件、凭据和运行状态不进版本库。索引能重建，原件另做受控备份并试恢复。别把索引当备份。
+
+**要接第三方或定时执行**　先确认具体来源、目的地、频率、允许发送的字段和停止方式。先试一份脱敏样本，预览差异，再在授权范围内小批量执行并回读。部分来源失败必须标缺口，不得报成无新增。重跑不重复追加，不能覆盖人工内容。没有真实触发和送达证据，就把「已记录」「已设提醒」「已送达」分开报告。
+
+## 三、可直接改写的材料
+
+下面三个小样按需取用，替换成我的词和载体。编号只为演示。我的需求若只有交接，直接用交接条就够了。
+
+### 样例 A　给下次会话的说明
+
+~~~text
+这次只处理我附上的「读书会」资料。先看最后一次确认的安排，再核对会议记录。
+问进度时，告诉我已完成的事、原文位置和下一步。没找到依据就说缺哪一条。
+我说「记一下」才追加原话。你补充的建议另起一行，标 AI 建议。
+我说「这次例外」只改当次安排。我明确说「以后都按这个」才更新相应范围的约定。
+邀请只起草，发给别人由我来。
+~~~
+
+### 样例 B　允许改变主意的记录
+
+~~~text
+N1 · 4 月 2 日 · 本人随记
+「下次读书会试试每人讲十分钟。」
+D1 · 4 月 9 日 · 本人确认 · 来源 N1 和本次确认
+读书会常规场，每人十分钟。
+D2 · 4 月 23 日 · 本人确认 · 替代 D1 · 来源 当天复盘及本人确认
+常规场改成每人五分钟，把时间留给讨论。作者专场另定。
+~~~
+
+问「最开始想试什么」要能回到 N1。问「常规场怎么排」回答五分钟并给 D2。问「作者专场呢」回答另定。若我只说「今天赶时间，三分钟吧」，当次照做，D2 保持原样。若旧规则还有引用，先列出受影响的地方，已发出的材料另行处理。
+
+### 样例 C　一次交接
+
+~~~text
+读书会 · 本周交接
+已确认　常规场每人五分钟，见 D2。
+已完成　邀请初稿在本页下方，尚未发送。
+待确认　场地是否容纳 20 人，现有材料没有结论。
+下一步　核对场地回复，再改邀请中的人数。先给我看草稿。
+~~~
+
+在新对话里可以说「按这条交接继续。先告诉我卡在哪，别猜场地结果。」如果系统读不到交接正文，就请我附上这条，不要求上传所有往来消息。
+
+## 四、用我的话做验收
+
+挑与这次目标有关的测试，至少包含一次正常使用和一次容易做错的情况。能独立开新会话或隔离读取就实测，否则明确区分同会话演示和新会话实测。不要看着当前对话里的答案声称记忆已生效。
+
+| 测试 | 通过的表现 |
+| --- | --- |
+| 换个说法再问 | 能定位原文，给出处，并完成约定的下一步 |
+| 我转了一篇别人的文章 | 保持外部来源，不写成我的主张 |
+| 我说「也许可以」 | 不变成决定、长期画像或必须执行的任务 |
+| 我纠正了你 | 能区分误读、一次例外和长期改口，旧说法不再被当作当前答案 |
+| 另一件事用了同名词 | 不越范围取数，不确定就问最小的问题 |
+| 缺资料、无权限或写入超时 | 如实标未知，先核对是否已经写入，避免重复 |
+| 退出 AI 后自己找 | 我能打开原件、手改，并知道如何停用 |
+
+交付时只给我本次用得上的东西。列明存放位置、两句可直接说的话、实测结果和未测限制、如何修改或停用。若没有落地权限，把可复制的成品放在最前面。不要把原作者的整套设计再讲一遍。
+
+## 五、等下一次真实使用再决定是否加东西
+
+复盘先问「上次哪一步你嫌麻烦，干脆没用？」找不到就改检索词或入口，找错就查出处和范围，重复解释才考虑短画像，出门记不了才考虑手机入口，经常漏跟进才接提醒。若已经顺手，就停。不要因为本文提到了某个组件，就给我装上它。
+
+现在从我的实际场景开始。如果我还没提供例子，只问开头那一个问题。
+</pre></details>
+</div>
+</section>
+</main>
+<footer><span>个人 AI 工作台　·　使用手记</span><a href="#top">回到开头 ↑</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const steps=[...$('steps').children];
+function show(n){steps.forEach((btn,i)=>{
+ btn.setAttribute('aria-pressed',String(n===i));
+ $(btn.getAttribute('aria-controls')).hidden=n!==i;
+});}
+steps.forEach((btn,i)=>btn.addEventListener('click',()=>show(i)));
+show(0);$('steps').hidden=false;
+const guide=$('guide').textContent;
+$('save').href=URL.createObjectURL(new Blob([guide],{type:'text/markdown;charset=utf-8'}));
+$('copy').onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(guide);
+  $('status').textContent='已复制。粘贴到新对话就能开始。';
+ }catch{
+  $('raw').open=true;
+  const range=document.createRange();range.selectNodeContents($('guide'));
+  const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+  $('status').textContent='浏览器限制了自动复制。请复制下方选中的全文，或下载文件。';
+ }
+};
+$('actions').hidden=false;
+</script>
+</body>
+</html>

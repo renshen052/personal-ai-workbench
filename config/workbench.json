@@ -1,0 +1,19 @@
+{
+  "actionKernel": {
+    "database": ".local/action-kernel.sqlite",
+    "timezone": "Asia/Shanghai",
+    "staleCommitmentDays": 14,
+    "dailyFocus": { "supportLimit": 2, "maxConsecutiveDaysWithoutFreshEvidence": 2 },
+    "backups": { "directory": ".local/backups", "retentionCount": 7 }
+  },
+  "recallRuntime": { "database": ".local/recall-index.sqlite" },
+  "remoteAccess": {
+    "transport": "weixin",
+    "ccConnect": {
+      "projectName": "personal-ai-workbench",
+      "ownerOnly": true,
+      "mode": "auto-edit",
+      "disabledCommands": ["shell","upgrade","mode","dir","cron","provider"]
+    }
+  }
+}
