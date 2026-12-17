@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人 AI 工作台 · 架构与技能使用手册</title>
+<style>
+:root{--ink:#153e37;--text:#405d54;--paper:#f8f7f0;--rule:#c3cfc3;--accent:#b94320;--bright:#ff8057;--white:#fffef9;--mono:ui-monospace,Consolas,monospace;--serif:"Songti SC","STSong","Noto Serif CJK SC",SimSun,serif}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.76 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+header,main,footer{width:min(1136px,90%);margin:auto}
+header,nav,.brand,.row,footer,.tabbar,.tools,.filters,.facts{display:flex;align-items:center;gap:14px}
+header,footer,.row,.tools{justify-content:space-between}
+header{min-height:78px;border-bottom:1px solid}
+a,button{color:inherit;cursor:pointer;text-decoration:none}
+button,input{font:inherit}
+button{padding:9px 17px;border:1px solid var(--rule);background:var(--white);border-radius:5px;font-weight:550;font-size:15px}
+a:hover,summary:hover{color:var(--accent)}
+button:hover,.cta:hover{border-color:var(--ink);background:#e8eee4;color:var(--ink)}
+:focus-visible{outline:3px solid #d47144;outline-offset:3px}
+button[aria-pressed=true],.cta{background:var(--ink);color:white;border-color:var(--ink)}
+.cta{display:inline-block;padding:12px 20px;border-radius:5px;font-size:15px;font-weight:600}
+.brand{font-size:18px;font-weight:700;gap:10px}
+nav{gap:32px;font-size:15px}
+p,h1,h2,h3{margin:0}
+p{color:var(--text)}
+h1,h2,.quote{font-family:var(--serif);font-weight:800;line-height:1.3;letter-spacing:-.03em}
+h1{font-size:clamp(38px,4.6vw,62px);margin:18px 0}
+h2{font-size:clamp(29px,3.1vw,40px);margin:12px 0}
+h3{font-size:20px}
+.tag,small,.code,code{font:600 13px/1.6 var(--mono);color:var(--accent)}
+.tag{letter-spacing:.09em;display:flex;align-items:center;gap:10px}
+.tag:before{content:"";width:28px;height:2px;background:#ee6b39}
+.hero{display:grid;grid-template-columns: .92fr 1.18fr;align-items:center;gap:5%;padding:55px 0 48px}
+.lead{font-size:18px;max-width:26em;line-height:1.85}
+.facts{margin-top:30px;flex-wrap:wrap;gap:20px}
+.facts a:last-child{font-weight:600;font-size:15px}
+.diagram{padding:28px 6%;border:1px solid #c1cbbb;background:radial-gradient(#b8cabc .8px, transparent .9px) 0 0 / 15px 15px,#edf1e8;border-radius:8px;text-align:center}
+.diagram b,.node{display:block;border-radius:5px;padding:10px;border:1px solid var(--ink);background:var(--white);line-height:1.6}
+.diagram b{width:68%;margin:auto;font-size:16px}
+.diagram .hub{background:var(--ink);color:white;width:91%;padding:13px}
+.hub span,.node span{display:block;font-size:13px;font-weight:400}
+.hub span{color:#d7e8df}
+.wire{display:block;margin:auto;width:100%;height:31px;fill:none;stroke:var(--ink)}
+.wire path{vector-effect:non-scaling-stroke}
+.nodes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.node{border-top:4px solid #e56337;font-weight:700;padding:11px 4px}
+.node span{color:var(--text)}
+.loop{font-size:14px;margin:16px 0 0;display:inline-block;background:#edf1e8}
+.loop strong{color:var(--accent)}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 34px;padding:28px 0 42px;border-top:1px dashed var(--rule)}
+.roles h3{font-size:17px;display:flex;gap:10px;align-items:baseline}
+.roles p{font-size:15px;line-height:1.7;margin-top:3px}
+section{padding:51px 0;border-top:1px solid;scroll-margin-top:10px}
+.intro{max-width:45em}
+.tabbar,.filters{flex-wrap:wrap;gap:8px}
+.tabbar{margin:25px 0 16px}
+.case,.try{background:var(--white);padding:30px 34px;border:1px solid var(--rule);border-radius:6px}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.quote{font-size:clamp(21px,2vw,27px);margin:12px 0;color:var(--ink)}
+.case a{text-decoration:underline;text-underline-offset:4px;font:600 15px var(--mono)}
+.case p+p{margin-top:10px}
+.case em{font-style:normal;font-weight:700;color:var(--ink)}
+.examples{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.try{padding:23px 25px;display:flex;flex-direction:column}
+.try p{font-size:15px;margin:8px 0 16px}
+.sample,pre{background:#eaf0e6;border-radius:4px;margin:0 0 15px;padding:14px 17px;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{font:14px/1.9 var(--mono)}
+.try button{align-self:flex-start;margin-top:auto}
+.tools{flex-wrap:wrap;gap:12px;margin:24px 0 12px}
+input{min-width:0;width:min(100%,460px);padding:10px 14px;background:var(--white);border:1px solid #9caf9e;border-radius:5px;color:var(--ink)}
+.filters button{font-size:14px;padding:7px 12px}
+#count{font-size:14px;color:var(--text)}
+#catalog h3{margin:36px 0 10px;display:flex;gap:12px;align-items:center}
+#catalog h3:after{content:"";height:1px;flex:1;background:var(--rule)}
+details{border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+summary{display:grid;grid-template-columns:26% 1fr 30px;gap:20px;align-items:center;cursor:pointer;padding:16px 14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:22px var(--mono);text-align:right;color:var(--accent)}
+details[open] summary:after{content:"−"}
+summary b{font-size:17px}
+summary span{color:var(--text)}
+summary code{display:block;font:13px/1.5 var(--mono);overflow-wrap:anywhere}
+details[open]{background:var(--white);box-shadow:inset 3px 0 #de633d}
+.answer{padding:0 26px 24px 14px;margin-left:26%;overflow-wrap:anywhere}
+.answer p{margin:8px 0 14px;font-size:15px}
+.answer small{letter-spacing:0;font-size:13px;color:var(--text)}
+.answer .sample{margin:12px 0}
+.answer button{font-size:14px;padding:7px 13px}
+#empty{padding:32px 0}footer{border-top:1px solid var(--rule);padding:25px 0 38px;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:900px){.hero{grid-template-columns:1fr 1.14fr;gap:22px}.diagram{padding:22px 14px}.diagram b{width:85%}.node span{font-size:12px}.roles{gap:18px}.facts{gap:10px}.case{gap:18px}}
+@media(max-width:740px){header{min-height:63px}.brand{font-size:16px;gap:6px}nav{gap:14px;font-size:14px}nav a:first-child{display:none}.hero,.examples,.case{grid-template-columns:1fr}.hero{padding:32px 0 24px;gap:25px}.lead{font-size:16px}.facts{margin-top:18px;gap:18px}.roles{grid-template-columns:1fr 1fr;padding:23px 0 30px}.roles p{font-size:14px}.diagram{padding:18px 10px}.node{font-size:14px}.nodes{gap:6px}.loop{font-size:13px}.hub span{font-size:12px}.wire{height:24px}section{padding:33px 0}.case,.try{padding:20px}.tabbar button{font-size:14px;padding:9px}.tabbar{gap:5px}summary{grid-template-columns:1fr 20px;gap:4px;padding:14px 11px}summary span{grid-row:2;grid-column:1/3;font-size:15px}summary:after{grid-area:1/2}summary code{font-size:12px}.answer{margin:0;padding:0 14px 20px}.filters{gap:5px}.filters button{padding:6px 9px}.examples{gap:12px}footer{font-size:13px}h1{font-size:clamp(32px,9vw,48px)}}
+@media print{nav,.filters,button,.facts,.tools,.tabbar{display:none!important}details,.try,.case{break-inside:avoid}.hero,section{padding:20px 0}details::details-content{content-visibility:visible}body{font-size:11pt}.answer{margin:0}}
+</style>
+</head>
+<body id="top">
+<header><a class="brand" href="#top"><svg width="28" height="30" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M2 11 17 3l15 8-15 8z" fill="#e95b2c"/><path d="m2 17 15 8 15-8M2 24l15 8 15-8" stroke="currentColor" stroke-width="3.3"/></svg>个人 AI 工作台</a><nav><a href="#top">整体架构</a><a href="#walk">看示例</a><a href="#start">上手</a><a href="#skills">技能速查</a></nav></header>
+<main>
+<div class="hero">
+<div><div class="tag">使用手册　/　01　整体架构</div>
+<h1>从一句话开始，<br>AI 怎么找到路？</h1>
+<p class="lead">你说想做什么，AI 从根目录找工作区，沿途读规则，再按任务选技能。写简历时看职业证据，改产品时回项目验证。资料可以留在原处。</p>
+<div class="facts"><a class="cta" href="#walk">走一遍菜谱项目 ↓</a><a href="#skills">查 28 个技能 ↘</a></div></div>
+<div class="diagram" aria-label="从请求到工作区的路径">
+<b>你想完成什么？</b>
+<svg class="wire" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V30"/></svg>
+<b class="hub">根目录 · AGENTS.md<span>理解请求　→　选工作区　→　读本层规则</span></b>
+<svg class="wire" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V30M16 30V15H84V30"/></svg>
+<div class="nodes"><div class="node">日常事务<span>记一条想法</span></div><div class="node">职业发展<span>核实一段经历</span></div><div class="node">菜谱产品<span>验证推荐结果</span></div></div>
+<div class="loop"><strong>↳</strong> 一个项目内部，也可以继续分出子项目</div>
+</div></div>
+<div class="roles">
+<div><h3><small>01</small>核心中枢</h3><p>这一层的定位、原则和偏好。</p></div>
+<div><h3><small>02</small>日常事务</h3><p>今天的原话、计划与承诺。</p></div>
+<div><h3><small>03</small>领域</h3><p>反复用到的方法、条件和反例。</p></div>
+<div><h3><small>04</small>项目</h3><p>正要办的事，有具体的验收目标。</p></div>
+<div><h3><small>05</small>资源</h3><p>书、报告、链接和原始出处。</p></div>
+<div><h3><small>06</small>作品</h3><p>独立成稿的周刊、简历和教程。</p></div>
+<div><h3><small>07</small>收件箱</h3><p>一时拿不准去向的材料。</p></div>
+<div><h3><small>08</small>系统能力</h3><p>规则、技能、命令与检查工具。</p></div>
+</div>
+<section id="walk">
+<div class="tag">02　/　从根目录走到子项目</div>
+<h2>同一批食材，三种问法</h2>
+<p class="intro">每个工作区都有自己的 AGENTS.md，写明在这里做事的约定。SKILL.md 则讲某类任务具体怎么做。选一句话，看 AI 会读到哪一层。</p>
+<div class="tabbar" role="group" aria-label="选择请求" hidden></div>
+<div id="cases" aria-live="polite">
+<article class="case" data-label="改产品"><div><small>菜谱产品</small><div class="quote">“我想让用户按冰箱里的库存找菜，怎么验收？”</div><a href="#product-change">product-change ↘</a></div><div><p><em>先看产品需求。</em> 找到现有推荐入口，检查输入、边界情况和老版本兼容性。</p><p>只有范本时，可以交一份验收清单。只有接入实际代码并验证后，才能说改动已生效。</p></div></article>
+<article class="case" data-label="配一顿饭"><div><small>菜谱产品 → 智能配菜</small><div class="quote">“只有鸡蛋、番茄、油和盐，今晚能做什么？”</div><a href="#meal-plan">meal-plan ↘</a></div><div><p><em>在智能配菜这层停下。</em> 先给不缺食材的选择，例如番茄炒蛋。沿用家常说法，不自动下单。</p><p>这次只要一份菜单，用不到产品的测试记录。</p></div></article>
+<article class="case" data-label="验推荐"><div><small>菜谱产品 → 智能配菜 → 推荐验证</small><div class="quote">“去掉鸡蛋以后，还会推荐番茄炒蛋吗？”</div><a href="#check-menu">check-menu ↘</a></div><div><p><em>进入推荐验证。</em> 对照有鸡蛋和没鸡蛋两组输入。缺鸡蛋时，不能把这道菜列成无需补买的选择。</p><p>受众变成测试人员，先报失败用例。没有真实运行记录时，只能给出预期。</p></div></article>
+</div>
+</section>
+<section id="start">
+<div class="tag">03　/　第一次使用</div>
+<h2>先试一次，再决定要接哪些资料</h2>
+<p class="intro">普通偏好优先采用离任务最近的一层。父层的隐私限制一路保留。每次只取任务需要的资料，切换分支时重新确认位置。</p>
+<div class="examples">
+<div class="try"><h3>用 AI 对话</h3><p>在能读取本地文件的 AI 中打开仓库根目录，直接说下面这段。没法读文件时，手工附上相关规则和脱敏样本。</p><div class="sample">先读根目录 AGENTS.md。用虚构样本演示一次推荐验证，告诉我经过了哪些工作区、用了哪个技能、能验证到哪一步。只演示，不保存。</div><button data-copy>复制开场白</button></div>
+<div class="try"><h3>在终端看路径</h3><p>在仓库根目录使用 Node.js 24 或更高版本。依次看演示、直接子层和生效规则。以下命令不会启动模型。</p><pre class="sample">npm run demo
+npm run desk -- map 菜谱
+npm run desk -- route 菜谱/智能配菜/推荐验证</pre><button data-copy>复制命令</button></div>
+</div>
+<details><summary><b>准备保存真实记录</b><span>什么时候可以写入？怎样避免写进示例？</span></summary><div class="answer"><p>route 只有 template 时仅供预览。先用 spaces 查已登记的工作区。没有菜谱库时，按需启用一次，之后只运行后两行。</p><pre>npm run desk -- init-space 菜谱
+npm run desk -- add note "检查缺蛋时的提示" --space 菜谱/智能配菜
+npm run desk -- find "缺蛋" --space 菜谱/智能配菜</pre><p>每次都要带上 --space，省略会回到根个人空间。已有独立仓库时，先核实其 AGENTS.md，用 register 登记原路径，在原仓按本地规则工作。切勿将私有材料写进分享范本。</p></div></details>
+</section>
+<section id="skills">
+<div class="tag">04　/　技能速查</div>
+<h2>你现在想办哪件事？</h2>
+<p class="intro">11 个共用技能处理记录、查找和协作，17 个专门技能分布在不同工作区。打开一项，复制示例给 AI。你可以换成自己的说法，无需背英文名。</p>
+<div id="controls" hidden>
+<div class="tools"><input type="search" id="query" placeholder="搜场景或技能，如「简历」「等待」「周刊」" aria-label="搜索技能"><div id="count" aria-live="polite"></div><button id="expand">展开全部结果</button></div>
+<div class="filters" role="group" aria-label="按场景筛选"></div>
+<p id="empty" hidden>没有匹配项。可以换个词，或<a href="#skills" id="reset"><u>重置筛选</u></a>。</p>
+</div>
+<div id="catalog">
+<!-- skills:start -->
+<article><h3>日常记录</h3>
+<details id="personal-desk"><summary><b>随手记与判断<code>personal-desk</code></b><span>想留下原话、普通待办或明确一条做法</span></summary>
+<div class="answer"><small>根目录 · 共用技能</small><div class="sample">记一下，下次演示试试先讲一个失败案例。</div><button data-copy>复制示例</button><p><b>预期结果　</b>一条有日期的原话。「试试」不会变成长期决定。</p></div></details>
+<details id="recall-personal-context"><summary><b>找回上下文<code>recall-personal-context</code></b><span>想分清当时的说法和今天有效的决定</span></summary>
+<div class="answer"><small>根目录 · 共用技能</small><div class="sample">我说过演示要先讲失败案例吗？把原话和后来确认的决定分开。</div><button data-copy>复制示例</button><p><b>预期结果　</b>返回出处、原话及适用范围。没有确认记录就说未知。</p></div></details>
+<details id="personal-profile"><summary><b>个人画像与访谈<code>personal-profile</code></b><span>想理解自己或更新长期协作偏好</span></summary>
+<div class="answer"><small>根目录 · 共用技能</small><div class="sample">从最近一次我临时改方案的经历开始访谈，一次问一个问题，先别存。</div><button data-copy>复制示例</button><p><b>预期结果　</b>围绕具体经历追问。只有明确要求才更新本人画像。</p></div></details>
+<details id="manage-actions"><summary><b>承诺与等待<code>manage-actions</code></b><span>一件事要跨天跟进，有等待对象或完成标准</span></summary>
+<div class="answer"><small>根目录 · 共用技能</small><div class="sample">帮我持续跟进场地确认，等场地方回复，下周一上午十点再查。</div><button data-copy>复制示例</button><p><b>预期结果　</b>账本里有等待对象和跟进时间。未接通知渠道时需要主动查询。</p></div></details>
+<details id="maintain-daily-log"><summary><b>整理正式日志<code>maintain-daily-log</code></b><span>汇总一段时间内的进展和待关注事项</span></summary>
+<div class="answer"><small>根目录 · 共用技能</small><div class="sample">用我附上的两段交接做今天的日志预览，重复的只留一次，不动手写区。</div><button data-copy>复制示例</button><p><b>预期结果　</b>去重后的结果、待关注事项和来源缺口。模板本身不会定时采集。</p></div></details>
+</article>
+<article><h3>工作区与协作</h3>
+<details id="route-work"><summary><b>分派任务<code>route-work</code></b><span>同一主题要办几件事，可能涉及不同工作区</span></summary>
+<div class="answer"><small>根目录 · 共用技能</small><div class="sample">报修助手要写复盘和简历。先告诉我分别去哪核实，别复制资料。</div><button data-copy>复制示例</button><p><b>预期结果　</b>列出项目和职业库各自负责的部分、需要的依据与交接边界。</p></div></details>
+<details id="knowledge-routing"><summary><b>选择内容归属<code>knowledge-routing</code></b><span>一份材料像资源、方法又像作品，拿不准放哪</span></summary>
+<div class="answer"><small>根目录 · 共用技能</small><div class="sample">这份报告带了我自己的批注，之后也许写周刊。建议怎么放？</div><button data-copy>复制示例</button><p><b>预期结果　</b>给出一个主要位置和必要引用，区分暂存、原文和成稿。</p></div></details>
+<details id="manage-personal-projects"><summary><b>接入与拆分工作区<code>manage-personal-projects</code></b><span>想接入已有仓库，或给子任务独立规则</span></summary>
+<div class="answer"><small>根目录 · 共用技能</small><div class="sample">帮我接入现有职业仓，先查看它的 AGENTS.md，保留原目录。</div><button data-copy>复制示例</button><p><b>预期结果　</b>核实路径和规则，登记后能重新定位。没有路径时先询问。</p></div></details>
+<details id="resume-project"><summary><b>接着做项目<code>resume-project</code></b><span>换了对话或中断一段时间，想知道下一步</span></summary>
+<div class="answer"><small>根目录 · 共用技能</small><div class="sample">接着上次的配菜项目，只看交接和最近测试，先说卡在哪。</div><button data-copy>复制示例</button><p><b>预期结果　</b>返回已验证进度、缺失依据和下一步，不要求先清空旧笔记。</p></div></details>
+<details id="correct-context"><summary><b>纠错与停止使用<code>correct-context</code></b><span>发现事实错误、改变主意或撤回引用许可</span></summary>
+<div class="answer"><small>根目录 · 共用技能</small><div class="sample">这条素材以后别再引用，原件保留。查一下哪些稿子受影响。</div><button data-copy>复制示例</button><p><b>预期结果　</b>排查已知引用，说明已停止使用的范围和仍未核实的副本。</p></div></details>
+<details id="review-output"><summary><b>审查对外表述<code>review-output</code></b><span>一次实践要写给不同读者，担心夸大或泄露</span></summary>
+<div class="answer"><small>根目录 · 共用技能</small><div class="sample">看看这份内部复盘里，哪些句子不能原样放进公开文章。</div><button data-copy>复制示例</button><p><b>预期结果　</b>逐句指出证据和披露问题，提出可用改写，仍由本人决定是否发布。</p></div></details>
+</article>
+<article><h3>职业与求职</h3>
+<details id="career-evidence"><summary><b>核实个人经历<code>career-evidence</code></b><span>资料来自多个版本，个人与团队贡献混在一起</span></summary>
+<div class="answer"><small>项目 › 职业发展</small><div class="sample">这两段项目描述里，哪些能证明是我亲自做的？</div><button data-copy>复制示例</button><p><b>预期结果　</b>区分个人和团队贡献、同源转述及事实冲突，列出还缺的凭据。</p></div></details>
+<details id="job-matching"><summary><b>匹配岗位<code>job-matching</code></b><span>手里有岗位描述，想判断匹配程度</span></summary>
+<div class="answer"><small>项目 › 职业发展</small><div class="sample">对照这份 FDE 招聘要求和我的经历，先分析差距，不写简历。</div><button data-copy>复制示例</button><p><b>预期结果　</b>逐项列出已有证据、待核实项和真实缺口，材料没提到的不推断为不会。</p></div></details>
+<details id="resume-review"><summary><b>生成与复核简历<code>resume-review</code></b><span>要为某个岗位改一版简历，或审查关键句</span></summary>
+<div class="answer"><small>项目 › 职业发展</small><div class="sample">按这个岗位改项目段，每句标明依据。不要替我投递。</div><button data-copy>复制示例</button><p><b>预期结果　</b>有出处的岗位稿、待核的数字和责任范围，保留原版本。</p></div></details>
+<details id="interview"><summary><b>面试练习与复盘<code>interview</code></b><span>需要模拟追问或分析一次真实面试</span></summary>
+<div class="answer"><small>项目 › 职业发展</small><div class="sample">围绕简历里这句“负责接入”追问我，一次只问一个问题。</div><button data-copy>复制示例</button><p><b>预期结果　</b>从背景、约束追问到验证，区分事实、表达、证据与能力缺口。</p></div></details>
+</article>
+<article><h3>工程与交付</h3>
+<details id="delivery-review"><summary><b>核实现场交付<code>delivery-review</code></b><span>想知道一次试点到底验证到了哪一步</span></summary>
+<div class="answer"><small>项目 › FDE交付</small><div class="sample">四次提交，两次自测，另外两次来自同一个人。可以说稳定采用了吗？</div><button data-copy>复制示例</button><p><b>预期结果　</b>分清测试、上线、试用和稳定采用。指出还需要什么业务证据。</p></div></details>
+<details id="field-method"><summary><b>总结现场方法<code>field-method</code></b><span>多个现场遇到相似问题，想复用经验</span></summary>
+<div class="answer"><small>领域 › FDE</small><div class="sample">比较这两个试点，提炼一套到现场先问的问题，标明例外。</div><button data-copy>复制示例</button><p><b>预期结果　</b>可复用的调研步骤与反例，单个项目的实际结果仍以原记录为准。</p></div></details>
+<details id="method-review"><summary><b>复盘工程方法<code>method-review</code></b><span>想把一次工程实践改成下次能用的步骤</span></summary>
+<div class="answer"><small>领域 › 工程方法</small><div class="sample">从这次漏测里提炼一个发布前检查，再举一个不必做的情况。</div><button data-copy>复制示例</button><p><b>预期结果　</b>留下可验证的步骤、条件和反例，不自动定为全局规范。</p></div></details>
+<details id="agent-experiment"><summary><b>复盘 AI 实验<code>agent-experiment</code></b><span>要判断某个技能或自动化到底有没有帮助</span></summary>
+<div class="answer"><small>领域 › AI与Agent</small><div class="sample">对照这两次运行记录，找出为什么同样输入只成功了一次。</div><button data-copy>复制示例</button><p><b>预期结果　</b>分开预期和实测，列出环境差异、失败条件与下一次试验。</p></div></details>
+</article>
+<article><h3>素材与作品</h3>
+<details id="capture-inbox"><summary><b>暂存素材<code>capture-inbox</code></b><span>没空整理，或只是打算以后选用</span></summary>
+<div class="answer"><small>收件箱 › 暂存</small><div class="sample">这条先放周刊候选，保留我的原话，先别写推荐语。</div><button data-copy>复制示例</button><p><b>预期结果　</b>一条私有候选，保留出处，不推断你认同或亲测过。</p></div></details>
+<details id="collect-source"><summary><b>保留参考来源<code>collect-source</code></b><span>以后需要回到原书、网页或报告查证</span></summary>
+<div class="answer"><small>资源 › 参考资料</small><div class="sample">把这页报告的出处和我的两句批注分开记下来。</div><button data-copy>复制示例</button><p><b>预期结果　</b>可以定位的版本、页码或链接，区分作者、本人和 AI。</p></div></details>
+<details id="edit-weekly"><summary><b>选编所见所闻<code>edit-weekly</code></b><span>准备产品体验、行业观察或一期周刊</span></summary>
+<div class="answer"><small>作品 › 所见所闻</small><div class="sample">从未发候选里选三条，查一下往期有没有写过，先给完整预览。</div><button data-copy>复制示例</button><p><b>预期结果　</b>候选取舍、原文链接和整期草稿，缺少本人体验时不代写背书。</p></div></details>
+<details id="extract-method"><summary><b>写方法文章<code>extract-method</code></b><span>已有实践，想讲给其他人听</span></summary>
+<div class="answer"><small>作品 › 方法论</small><div class="sample">把这套验收做法写给新同事，保留它在哪些情况下没用。</div><button data-copy>复制示例</button><p><b>预期结果　</b>以实际问题、做法、结果和反例组织的稿件，不把局部经验写成定律。</p></div></details>
+<details id="verify-recipe"><summary><b>写 Agent 教程<code>verify-recipe</code></b><span>希望别人从零复现一次操作</span></summary>
+<div class="answer"><small>作品 › Agent实践</small><div class="sample">把这个技能写成教程，试一次正常输入和一次缺权限的情况。</div><button data-copy>复制示例</button><p><b>预期结果　</b>环境、步骤、预期、实测与停用办法，无法运行的部分标注未测。</p></div></details>
+<details id="source-reading"><summary><b>写读书笔记<code>source-reading</code></b><span>想核对引用并把材料整理成读书稿</span></summary>
+<div class="answer"><small>作品 › 读书笔记</small><div class="sample">根据这章原文和批注写读书笔记，注明哪些是作者观点。</div><button data-copy>复制示例</button><p><b>预期结果　</b>保留版本与章节位置、论点限定和个人疑问，不拿摘录代表全书。</p></div></details>
+</article>
+<article><h3>菜谱递归示例</h3>
+<details id="product-change"><summary><b>做产品改动<code>product-change</code></b><span>想改变产品功能或检查一次改动</span></summary>
+<div class="answer"><small>项目 › 菜谱产品</small><div class="sample">我想按冰箱库存推荐菜，先列验收条件和旧版本兼容风险。</div><button data-copy>复制示例</button><p><b>预期结果　</b>产品行为、边界与验证清单。只有模板时不会声称已经改好产品。</p></div></details>
+<details id="meal-plan"><summary><b>按库存配菜<code>meal-plan</code></b><span>要一份实际菜单</span></summary>
+<div class="answer"><small>项目 › 菜谱产品 › 项目 › 智能配菜</small><div class="sample">只有鸡蛋、番茄、油和盐。今天不买菜，能做什么？</div><button data-copy>复制示例</button><p><b>预期结果　</b>优先给现有食材能做的选项，明确所缺材料，不自动下单。</p></div></details>
+<details id="check-menu"><summary><b>验证菜单推荐<code>check-menu</code></b><span>检查推荐逻辑有没有违反库存约束</span></summary>
+<div class="answer"><small>项目 › 菜谱产品 › 项目 › 智能配菜 › 项目 › 推荐验证</small><div class="sample">设计一组缺鸡蛋的样本，检查系统会不会还推荐番茄炒蛋。</div><button data-copy>复制示例</button><p><b>预期结果　</b>一组对照用例、预期和差异。没有接入真实产品时只交用例。</p></div></details>
+</article>
+<!-- skills:end -->
+</div>
+</section>
+</main>
+<footer><span>个人 AI 工作台　/　离线手册</span><a href="#top">回到架构 ↑</a></footer>
+<script>
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+function group(sel,labels,choose){
+ const wrap=$(sel);
+ const btns=labels.map(label=>{const b=document.createElement("button");b.textContent=label;wrap.append(b);return b});
+ const select=i=>{btns.forEach((b,n)=>b.setAttribute("aria-pressed",String(n===i)));choose(i)};
+ btns.forEach((b,i)=>b.onclick=()=>select(i));wrap.hidden=false;select(0);return select;
+}
+const cases=all('.case');
+group('.tabbar',cases.map(c=>c.dataset.label),i=>cases.forEach((c,n)=>c.hidden=i!==n));
+const blocks=all('#catalog article'),items=all('#catalog details'),query=$('#query');
+let filter=0,visible=[];
+const toggle=$('#expand');
+function syncButton(){toggle.textContent=visible.every(d=>d.open)?'收起全部结果':'展开全部结果'}
+function refresh(){
+ const words=query.value.toLowerCase().trim().split(/\s+/);
+ visible=[];
+ blocks.forEach((block,n)=>{
+  let hits=0;
+  for(const d of block.querySelectorAll('details')){
+   const raw=(d.id+' '+d.textContent).toLowerCase();
+   d.hidden=!!(filter && filter!==n+1)||!words.every(w=>raw.includes(w));
+   if(!d.hidden){hits++;visible.push(d)}
+  }
+  block.hidden=!hits;
+ });
+ $('#count').textContent='显示 '+visible.length+' / '+items.length+' 项';
+ $('#empty').hidden=!!visible.length;toggle.disabled=!visible.length;syncButton();
+}
+const pick=group('.filters',['全部',...blocks.map(b=>b.querySelector('h3').textContent)],i=>{filter=i;refresh()});
+query.oninput=refresh;
+toggle.onclick=()=>{const open=!visible.every(d=>d.open);visible.forEach(d=>d.open=open);syncButton()};
+items.forEach(d=>d.ontoggle=syncButton);
+$('#controls').hidden=false;
+$('#reset').onclick=e=>{e.preventDefault();query.value='';pick(0);query.focus()};
+function jump(){
+ const d=items.find(d=>'#'+d.id===location.hash);
+ if(!d)return;
+ query.value='';pick(0);d.open=true;d.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',jump);
+all('.case a').forEach(a=>a.onclick=()=>{if(location.hash===a.hash)jump()});jump();
+all('[data-copy]').forEach(b=>{
+ const initial=b.textContent;
+ b.onclick=async()=>{
+  const sample=b.parentElement.querySelector('.sample');
+  try{await navigator.clipboard.writeText(sample.textContent);b.textContent='已复制'}
+  catch{const range=document.createRange();range.selectNodeContents(sample);const s=getSelection();s.removeAllRanges();s.addRange(range);b.textContent='已选中，请手动复制'}
+  setTimeout(()=>b.textContent=initial,2800);
+ };
+});
+</script>
+</body></html>

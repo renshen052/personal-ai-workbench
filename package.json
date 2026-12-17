@@ -15,6 +15,7 @@
     "runtime:restore-drill": "node scripts/runtime-maintenance.mjs restore-drill",
     "sync:yuque": "node scripts/sync-selected.mjs",
     "test": "node --test tests/*.test.mjs",
+    "guide": "node scripts/guide.mjs --write",
     "validate": "node scripts/validate.mjs"
   }
 }

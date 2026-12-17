@@ -1,3 +1,4 @@
+import "./guide.mjs";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
@@ -62,7 +63,7 @@ assert.ok(
 );
 for (const [, path] of read("README.md").matchAll(/\]\(([^)]+)\)/g)) {
   if (!path.startsWith("https:") && !path.startsWith("#"))
-    assert.ok(existsSync(join(root, decodeURI(path))), path);
+    assert.ok(existsSync(join(root, decodeURI(path.split("#")[0]))), path);
 }
 if (existsSync(join(root, ".git"))) {
   const git = (...args) =>
