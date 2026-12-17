@@ -109,7 +109,14 @@ body{font-size:11pt;background:white}.wrap{width:100%}nav,.buttons,#steps,detail
 section{padding:25px 0}.take,.hub{background:white;color:var(--ink);border:1px solid}.take p,.take small,.hub span{color:inherit}
 blockquote{font-size:15pt;margin:6px 0}.result{margin-top:9px;padding-top:7px}#build .take:after{content:"完整指引可从 HTML 原文件末尾获取。"}
 }
-.demo:has(#steps[hidden]){display:block}code{overflow-wrap:anywhere}</style>
+.demo:has(#steps[hidden]){display:block}code{overflow-wrap:anywhere}.switcher{margin-top:34px;padding:clamp(20px,4vw,42px);border:1px solid var(--line);background:#fffef9}
+.switcher h3{font:700 clamp(20px,2.3vw,28px)/1.55 var(--serif);margin:10px 0}
+.switcher p{font-size:16px;color:var(--sub)}
+.switcher details{padding-top:15px;margin-top:15px;border-top:1px dashed var(--line)}
+.switcher summary{font-size:16px;font-weight:650;min-height:32px}
+.switcher b{display:block;margin:10px 0 6px;color:var(--rust)}
+@media print{.switcher{display:none}}
+</style>
 </head>
 <body id="top">
 <div class="wrap">
@@ -191,25 +198,34 @@ blockquote{font-size:15pt;margin:6px 0}.result{margin-top:9px;padding-top:7px}#b
 </section>
 <section id="map">
 <div class="tag">02　/　架构</div>
-<h2>两个入口，一台电脑，资料各有去处</h2>
-<p class="intro">坐在电脑前就直接开 Codex。人在外面，微信通过 CC Connect 把话带回同一台 Mac。两边用同一份规则，资料则按事情分开放。</p>
+<h2>同一个入口，怎么知道该去哪儿？</h2>
+<p class="intro">我在电脑上直接开 Codex，出门用微信经 CC Connect 把话带回同一台 Mac。进来以后先看我要办什么，再去相应的地方读规则、查原件、做验证。</p>
 <figure>
 <div class="map">
 <div class="flow">
 <div class="two"><div class="box">电脑<span>直接打开 Codex</span></div><div class="box">微信<span>CC Connect 转交</span></div></div>
 <svg class="wire" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M24 0V19H76V0M50 19V40"/></svg>
-<div class="box hub">本机工作台 · Codex<span>读约定　→　判断要办什么　→　找到对应的资料和工具</span></div>
+<div class="box hub">根目录 · AGENTS.md 与共用技能<span>看要交付什么　→　选工作库　→　读领域规则</span></div>
 </div>
 <svg class="wire split" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V18M12 40V18H88V40M37 18V40M63 18V40"/></svg>
 <div class="routes">
-<div class="box">个人空间<span>原话、方法、画像</span></div>
-<div class="box">专门工作库<span>项目原件和实际进度</span></div>
-<div class="box">行动账本<span>明确要持续跟进的事</span></div>
-<div class="box">语雀<span>正式日志、指定同步</span></div>
+<div class="box">个人空间<span>随记、画像、判断</span></div>
+<div class="box">专业领域<span>个人简历、岗位、面试</span></div>
+<div class="box">知识库<span>所见所闻、方法论等</span></div>
+<div class="box">具体项目<span>FDE 交付、菜谱产品</span></div>
 </div>
 </div>
-<figcaption>比如我查项目进度，工作台只需要找到项目所在的位置，进项目核实。没必要在个人空间再存一份项目资料。</figcaption>
+<figcaption>我把共用规则放在根目录。已登记的行动查账本，正式日志查语雀。实际材料可以留在原来的仓库或笔记工具里。</figcaption>
 </figure>
+<div class="switcher">
+<small>换个用途试试　/　虚构案例</small>
+<h3>“上次做的报修助手，帮我整理一下。”</h3>
+<p>如果接下来补上不同的一句话，AI 该去哪里？</p>
+<details name="paths" open><summary>我想知道有没有人在用</summary><b>项目 › FDE 交付</b><p>四次提交，两次是自测，另两次来自同一个人。可以说有一人试过。要说已经稳定采用，还缺后续独立使用的证据。</p></details>
+<details name="paths"><summary>帮我写进简历，想试试 FDE 岗位</summary><b>领域 › 个人简历</b><p>先问我具体负责哪一段。证据只支持「负责内部报修流程的表单接入」，就写到这里。不能因为想投 FDE，就把内部试点写成外部客户项目。</p></details>
+<details name="paths"><summary>这事儿能不能进「所见所闻」？</summary><b>知识库 › 所见所闻 › 周刊候选</b><p>可以先留一个选题「提交了四次，就有四个用户吗？」。核实本人批注、可披露范围和往期选题。没有授权的内部数字和细节留在项目里，候选也不会自动发布。</p></details>
+<details name="paths"><summary>下个项目，我想复用这次的做法</summary><b>知识库 › 方法论 或 Agent 实践</b><p>想总结怎样判断真实采用，就写清排除自测、区分人数和次数的方法及反例。想教人用 Agent 重跑这项检查，就留下可复现的样本、步骤和预期结果。查原报告则回读书笔记。</p></details>
+</div>
 <div class="pairs">
 <article><h3>AI 怎么知道去哪儿？</h3><p>我在入口放了一份说明书（AGENTS.md），写清哪些事归哪里管。不同任务有自己的操作说明（Skill）。查找、保存、检查版本这些动作交给脚本。比如我说「切换到菜谱项目」，它就查本机登记的目录，进项目读那里的规则，改完也在那里验证。</p></article>
 <article><h3>换个对话，靠什么接上？</h3><p>个人记录是我能直接打开的 Markdown 文本，首页由脚本生成。AI 按当前问题找原文。问过去，就看当时那一版。问今天，就找我确认过、适合这件事的决定。问项目是否交付，就得看项目里的证据。</p></article>
@@ -282,6 +298,29 @@ blockquote{font-size:15pt;margin:6px 0}.result{margin-top:9px;padding-top:7px}#b
 7. **自动化有明确边界。** 原作者已有每三小时运行的日志任务，分别检查企业微信和 Codex 的近期活动，按日期去重，写入语雀日志的 AI 区，保留人工区。个人空间的其他内容只按明确指定同步。这里没有授予你访问我的聊天、创建定时任务或写云端的权限。
 
 可借走的核心问题是「下次要找什么，哪份资料说了算，谁能改它，怎么知道改对了」。如果我的问题用一张便签就能解决，做到便签为止。
+
+### 总入口怎样长出不同的工作库
+
+先弄清我的事情怎么分。总入口只需认识几件事：这次要什么成果，去哪里找依据，要用哪一份规则，哪一步该停。原作者从同一个地方开始工作。进入具体领域后，按那里的方法核对。日常记录在个人空间，项目事实留在项目，长期知识按用途归档。云笔记、外部项目和本地文件夹可以同时存在。
+
+例如我问「上次做的那个 AI 助手，帮我整理一下」。先结合上下文判断用途。若目标不明且会影响工作范围，问我「你希望整理完以后拿它做什么？」同一段实践可能要走几条路。
+
+| 我希望拿到的东西 | 先看哪里 | 这次要核实什么 |
+| --- | --- | --- |
+| 项目验收、恢复进度 | 具体项目 | 测试、发布、使用、采用分别有什么依据 |
+| 个人简历或面试故事 | 职业工作区 | 本人职责、证据、目标岗位、获准引用的范围 |
+| 一期周刊或产品体验 | 所见所闻 | 原文、亲测、本人批注、过去发过什么 |
+| 教程或可复用的技能 | Agent 实践 | 在什么版本、用什么输入可以复现 |
+| 跨项目方法 | 方法论 | 哪些实践支持它，有什么反例 |
+| 报告读后感 | 读书笔记 | 原作者说过什么，我补充了什么 |
+
+**带我搭的时候**，请用我的活动替换这张表。一名教师可能需要「备课、课堂观察、教研」，一名设计师可能需要「客户项目、作品集、灵感」。如果我只用一个领域，先在原地解决。不要照搬名称或一次建全。
+
+1. 画出我实际的入口和已有位置。对每个候选位置写一个典型请求和一个容易误放的反例。先为最常遇到的请求做一条可用路径。
+2. 根规则只写如何选择、哪些权限不能跨越、如何交接。领域里再分别写判断标准、AI 操作步骤、必要的输出模板与能自动检查的错误。真实材料和可分享样例分开。
+3. 用一句模糊请求试探会不会选错。再用一次跨领域任务，先从项目核实一个事实，再为不同受众各写一句。检查是否带出私人原件、是否把目标角色写成真实任职、是否把工具执行成功当业务验收。
+4. 模拟原始数据被纠正。找出真正受影响的下游判断和作品，历史原稿不盲改。只收到「这版可以」不能推出新的长期偏好或发布许可。用户要求停止引用时，排查原文、索引和已知衍生品，并区分停用与删除。
+5. 若我在使用配套仓库，先读根 AGENTS.md。node scripts/desk.mjs map 看用途，spaces 看本机登记，route 加明确的用途查实际位置。只有模板时不往模板里写个人数据。已有材料优先 register 到原处，没有才按需 init-space。其他工具可用一张入口笔记与原始链接实现相同规则。
 
 ## 二、从一次具体经历推到第一版
 

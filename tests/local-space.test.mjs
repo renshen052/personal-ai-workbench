@@ -17,8 +17,11 @@ after(() => rmSync(space, { recursive: true, force: true }));
 const { add, find, get, index, dirs, root } =
   await import("../lib/local-space.mjs");
 const { syncSelected: sync } = await import("../scripts/sync-selected.mjs");
-const sample = JSON.parse(readFileSync(join(root, "examples/yuque.example.json"), "utf8"));
-const syncSelected = (args, run = () => assert.fail()) => sync(args, run, sample);
+const sample = JSON.parse(
+  readFileSync(join(root, "examples/yuque.example.json"), "utf8"),
+);
+const syncSelected = (args, run = () => assert.fail()) =>
+  sync(args, run, sample);
 const cli = (...args) =>
   JSON.parse(
     execFileSync(process.execPath, [join(root, "scripts/desk.mjs"), ...args], {
@@ -138,4 +141,28 @@ test("sync appends only body, checks marker, cleans temporary files and reuses k
   assert.equal(existsSync(path), false);
   assert.equal(syncSelected(args, run).status, "already-present");
   assert.equal(existsSync(path), false);
+});
+
+test("停止使用会排除原件和多级显式引用，保留原文件，重试不复活", () => {
+  const note = add("note", "不再使用的素材", { key: "hide" });
+  const method = add("method", "基于该素材的方法", {
+    ...proof,
+    source: note.id,
+  });
+  const output = add("output", "从方法形成的作品", {
+    ...proof,
+    evidence: method.id,
+  });
+  assert.equal(cli("restrict", note.id).restrictedCount, 3);
+  assert.ok(existsSync(note.path));
+  for (const d of [note, method, output]) {
+    assert.throws(() => get(d.id));
+    assert.deepEqual(find(d.body, { history: true, all: true }), []);
+    assert.ok(!readFileSync(join(space, "首页.md"), "utf8").includes(d.body));
+  }
+  assert.throws(
+    () => add("note", "不再使用的素材", { key: "hide" }),
+    /停止使用/,
+  );
+  assert.throws(() => add("note", "误用 " + note.id), /停止使用/);
 });

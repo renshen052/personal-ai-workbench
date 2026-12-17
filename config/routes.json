@@ -1,0 +1,86 @@
+[
+  {
+    "name": "个人",
+    "group": "日常",
+    "jobs": [
+      "随记",
+      "普通待办",
+      "项目总览",
+      "画像",
+      "当前判断",
+      "历史原话",
+      "行动跟进",
+      "日志",
+      "私人回顾"
+    ],
+    "truth": "原话看当时记录，当前判断看本人确认的适用版本，已登记行动查账本。",
+    "skill": "personal-desk",
+    "jobSkills": {
+      "行动跟进": "manage-actions",
+      "项目总览": "manage-personal-projects",
+      "历史原话": "recall-personal-context",
+      "当前判断": "recall-personal-context",
+      "画像": "personal-profile",
+      "日志": "maintain-daily-log",
+      "私人回顾": "recall-personal-context"
+    }
+  },
+  {
+    "name": "个人简历",
+    "group": "领域",
+    "aliases": ["简历", "职业", "求职"],
+    "jobs": ["经历核验", "岗位匹配", "简历改写", "面试准备", "面试复盘"],
+    "truth": "原始证据支撑个人贡献，目标岗位只决定选材。",
+    "skill": "career-evidence",
+    "jobSkills": {
+      "岗位匹配": "job-matching",
+      "简历改写": "resume-review",
+      "面试准备": "interview",
+      "面试复盘": "interview"
+    }
+  },
+  {
+    "name": "所见所闻",
+    "group": "知识库",
+    "jobs": ["产品体验", "行业观察", "周刊候选", "周刊选稿"],
+    "truth": "核对原始出处、本人批注、实测记录和往期目录。",
+    "skill": "edit-weekly"
+  },
+  {
+    "name": "方法论",
+    "group": "知识库",
+    "jobs": ["提炼方法", "方法复盘", "研发协作"],
+    "truth": "靠实践和反例说明适用条件，当前判断由本人确认。",
+    "skill": "extract-method"
+  },
+  {
+    "name": "Agent实践",
+    "group": "知识库",
+    "jobs": ["接入教程", "技能实践", "自动化复盘"],
+    "truth": "记录工具版本、输入、可复现步骤、输出和失败条件。",
+    "skill": "verify-recipe"
+  },
+  {
+    "name": "读书笔记",
+    "group": "知识库",
+    "jobs": ["读书摘录", "报告解读", "查作者原话"],
+    "truth": "回到原书章节或原报告页码，分开作者观点与本人想法。",
+    "skill": "source-reading"
+  },
+  {
+    "name": "FDE交付",
+    "group": "项目",
+    "aliases": ["FDE项目"],
+    "jobs": ["现场调研", "交付验收", "试点复盘", "核实采用"],
+    "truth": "按目标分别核实接入、上线、首次使用和连续独立使用。",
+    "skill": "delivery-review"
+  },
+  {
+    "name": "菜谱产品",
+    "group": "项目",
+    "aliases": ["菜谱"],
+    "jobs": ["菜谱需求", "菜谱开发", "菜谱验证", "菜谱运营"],
+    "truth": "产品行为看实际代码、测试与发布记录，用户使用看真实反馈。",
+    "skill": "product-change"
+  }
+]

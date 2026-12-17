@@ -87,3 +87,16 @@ test("Recall reconciliation removes stale mirrors while erasure tombstones block
     rmSync(directory, { recursive: true, force: true });
   }
 });
+
+test("检索命中保留索引标识，不替调用者确认当前决定", () => {
+  const dir = mkdtempSync(join(tmpdir(),"recall-scope-"));
+  const runtime = new RecallRuntime({databasePath:join(dir,"index.sqlite")});
+  try {
+    runtime.index([{sourceType:"demo",sourceId:"a",title:"旧版提案",body:"已被替代",
+      sourceUrl:"https://example.invalid/a",validity:"current"}]);
+    const [hit]=runtime.search("提案");
+    assert.equal(hit.indexed_validity,"current");
+    assert.equal(hit.validity,"unknown");
+    assert.match(hit.usage_note,/候选/);
+  } finally { runtime.close(); rmSync(dir,{recursive:true,force:true}); }
+});
