@@ -2,6 +2,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import assert from "node:assert/strict";
+import { groups, resolveContext } from "../lib/workspace.mjs";
 import { catalog } from "../lib/routes.mjs";
 import { root } from "../lib/local-space.mjs";
 import { checkProfile } from "../lib/personal-profile.mjs";
@@ -22,9 +23,24 @@ for (const { name } of skills) {
   const skill = read(".agents/skills/" + name + "/SKILL.md");
   assert.ok(skill.startsWith("---\nname: " + name + "\ndescription: "), name);
 }
+for (const group of groups)
+  assert.ok(read(join(group, "AGENTS.md")).trim(), group);
+const checked = new Set();
+function checkTree(top, segments = []) {
+  const layer = resolveContext(top, segments, { templateOnly: true });
+  assert.ok(!checked.has(layer.template), layer.path);
+  checked.add(layer.template);
+  for (const { name } of layer.children) checkTree(top, [...segments, name]);
+}
 for (const entry of catalog) {
   const base = entry.name === "个人" ? "" : join(entry.group, entry.name);
   assert.ok(read(join(base, "AGENTS.md")).trim(), entry.name);
+  if (base)
+    checkTree({
+      template: join(root, base),
+      name: entry.name,
+      group: entry.group,
+    });
   for (const name of new Set([
     entry.skill,
     ...Object.values(entry.jobSkills ?? {}),

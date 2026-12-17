@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
+import { resolveContext } from "../lib/workspace.mjs";
 import { root, dirs } from "../lib/local-space.mjs";
 
 const space = mkdtempSync(join(tmpdir(), "desk-demo-"));
@@ -16,6 +17,21 @@ function desk(...args) {
   );
 }
 try {
+  const example = resolveContext(
+    {
+      name: "菜谱产品",
+      group: "项目",
+      template: join(root, "项目", "菜谱产品"),
+    },
+    ["智能配菜", "推荐验证"],
+    { templateOnly: true },
+  );
+  console.log("按层读规则 · " + example.path);
+  for (const [key, value] of Object.entries(example.preferences))
+    console.log(
+      key + " · " + value + " （来自" + example.preferenceSources[key] + "）",
+    );
+  console.log("保留限制 · " + example.restrictions.join("、") + "\n");
   console.log("同一个报修助手项目，三个去处（按用途预览，不读取真实资料）");
   const routes = desk("map");
   for (const job of ["交付验收", "岗位匹配", "周刊选稿"]) {
