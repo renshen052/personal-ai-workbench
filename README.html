@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.76 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
 header,main,footer{width:min(1136px,90%);margin:auto}
-header,nav,.brand,.row,footer,.tabbar,.tools,.filters,.facts{display:flex;align-items:center;gap:14px}
+header,nav,.brand,.row,footer,.tools,.filters,.facts{display:flex;align-items:center;gap:14px}
 header,footer,.row,.tools{justify-content:space-between}
 header{min-height:78px;border-bottom:1px solid}
 a,button{color:inherit;cursor:pointer;text-decoration:none}
@@ -24,20 +24,20 @@ button[aria-pressed=true],.cta{background:var(--ink);color:white;border-color:va
 nav{gap:32px;font-size:15px}
 p,h1,h2,h3{margin:0}
 p{color:var(--text)}
-h1,h2,.quote{font-family:var(--serif);font-weight:800;line-height:1.3;letter-spacing:-.03em}
+h1,h2{font-family:var(--serif);font-weight:800;line-height:1.3;letter-spacing:-.03em}
 h1{font-size:clamp(38px,4.6vw,62px);margin:18px 0}
 h2{font-size:clamp(29px,3.1vw,40px);margin:12px 0}
 h3{font-size:20px}
 .tag,small,.code,code{font:600 13px/1.6 var(--mono);color:var(--accent)}
 .tag{letter-spacing:.09em;display:flex;align-items:center;gap:10px}
 .tag:before{content:"";width:28px;height:2px;background:#ee6b39}
-.hero{display:grid;grid-template-columns: .92fr 1.18fr;align-items:center;gap:5%;padding:55px 0 48px}
-.lead{font-size:18px;max-width:26em;line-height:1.85}
+.hero{display:grid;grid-template-columns: 1fr 1.08fr;align-items:center;gap:5%;padding:46px 0 50px}
+.lead{font-size:17px;max-width:28em;line-height:1.85}
 .facts{margin-top:30px;flex-wrap:wrap;gap:20px}
 .facts a:last-child{font-weight:600;font-size:15px}
 .diagram{padding:28px 6%;border:1px solid #c1cbbb;background:radial-gradient(#b8cabc .8px, transparent .9px) 0 0 / 15px 15px,#edf1e8;border-radius:8px;text-align:center}
 .diagram b,.node{display:block;border-radius:5px;padding:10px;border:1px solid var(--ink);background:var(--white);line-height:1.6}
-.diagram b{width:68%;margin:auto;font-size:16px}
+.diagram b{width:75%;margin:auto;font-size:16px}
 .diagram .hub{background:var(--ink);color:white;width:91%;padding:13px}
 .hub span,.node span{display:block;font-size:13px;font-weight:400}
 .hub span{color:#d7e8df}
@@ -46,27 +46,44 @@ h3{font-size:20px}
 .nodes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .node{border-top:4px solid #e56337;font-weight:700;padding:11px 4px}
 .node span{color:var(--text)}
+.diagram{margin:0}
+figcaption{font-size:14px;letter-spacing:.12em;margin-bottom:14px;color:var(--text);font-weight:bold}
+.diagram .result{border-color:#c26543;background:#fff5e8}
 .loop{font-size:14px;margin:16px 0 0;display:inline-block;background:#edf1e8}
-.loop strong{color:var(--accent)}
-.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 34px;padding:28px 0 42px;border-top:1px dashed var(--rule)}
+.benefits{padding:0;list-style:none;margin:21px 0;font-size:15px;color:var(--text)}
+.benefits li{display:flex;gap:15px;margin:7px 0}
+.benefits b{color:var(--ink);flex-shrink:0}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 34px;padding:28px 0 30px}
 .roles h3{font-size:17px;display:flex;gap:10px;align-items:baseline}
 .roles p{font-size:15px;line-height:1.7;margin-top:3px}
 section{padding:51px 0;border-top:1px solid;scroll-margin-top:10px}
 .intro{max-width:45em}
-.tabbar,.filters{flex-wrap:wrap;gap:8px}
-.tabbar{margin:25px 0 16px}
-.case,.try{background:var(--white);padding:30px 34px;border:1px solid var(--rule);border-radius:6px}
-.case{display:grid;grid-template-columns:1fr 1fr;gap:30px}
-.quote{font-size:clamp(21px,2vw,27px);margin:12px 0;color:var(--ink)}
-.case a{text-decoration:underline;text-underline-offset:4px;font:600 15px var(--mono)}
-.case p+p{margin-top:10px}
-.case em{font-style:normal;font-weight:700;color:var(--ink)}
-.examples{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
-.try{padding:23px 25px;display:flex;flex-direction:column}
-.try p{font-size:15px;margin:8px 0 16px}
+.filters{flex-wrap:wrap;gap:8px}
+aside,.report{background:#eaf0e6;border-left:3px solid #71927c;padding:20px 26px;margin-bottom:15px}
+aside p,.report p{margin-top:6px;max-width:60em}
+.steps{counter-reset:steps;margin:36px 0 24px}
+.step{display:grid;grid-template-columns:30% minmax(0,1fr);border-top:1px solid var(--rule);padding:26px 0;gap:14px 24px}
+.step>*{grid-column:2;min-width:0}
+.step>h3{grid-column:1;font-size:18px;line-height:1.6}
+.step>h3:before{counter-increment:steps;content:counter(steps, decimal-leading-zero);color:var(--accent);font:14px var(--mono);margin-right:10px}
+.step summary{grid-template-columns:32% 1fr 30px;padding:12px}
+.step .answer{margin-left:0}
+.step details+details{margin-top:-14px}
+.try{padding:20px 24px;background:var(--white);border:1px solid var(--rule);border-radius:5px}
+.try .sample{padding:0;background:none}
+.note{font-size:14px;padding:16px 0 0;border-top:1px dashed var(--rule)}
+.trail{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:30px 0}
+.trail h3{margin:4px 0 6px}
+.trail a{font:600 14px var(--mono);text-decoration:underline;text-underline-offset:4px}
+#walk>.try{margin-top:24px}
+#walk .sample{font-weight:600}
+#walk .try .sample{font-family:var(--serif);font-size:clamp(19px,2vw,25px)}
+table{border-collapse:collapse;width:100%;margin:15px 0}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--rule)}
+td:last-child{white-space:nowrap}
 .sample,pre{background:#eaf0e6;border-radius:4px;margin:0 0 15px;padding:14px 17px;white-space:pre-wrap;overflow-wrap:anywhere}
 pre{font:14px/1.9 var(--mono)}
-.try button{align-self:flex-start;margin-top:auto}
+.commands{position:relative}.commands pre{padding-right:130px;margin:0}.commands button{position:absolute;right:16px;top:50%;transform:translateY(-50%)}
 .tools{flex-wrap:wrap;gap:12px;margin:24px 0 12px}
 input{min-width:0;width:min(100%,460px);padding:10px 14px;background:var(--white);border:1px solid #9caf9e;border-radius:5px;color:var(--ink)}
 .filters button{font-size:14px;padding:7px 12px}
@@ -89,68 +106,88 @@ details[open]{background:var(--white);box-shadow:inset 3px 0 #de633d}
 .answer button{font-size:14px;padding:7px 13px}
 #empty{padding:32px 0}footer{border-top:1px solid var(--rule);padding:25px 0 38px;font-size:14px}
 [hidden]{display:none!important}
-@media(max-width:900px){.hero{grid-template-columns:1fr 1.14fr;gap:22px}.diagram{padding:22px 14px}.diagram b{width:85%}.node span{font-size:12px}.roles{gap:18px}.facts{gap:10px}.case{gap:18px}}
-@media(max-width:740px){header{min-height:63px}.brand{font-size:16px;gap:6px}nav{gap:14px;font-size:14px}nav a:first-child{display:none}.hero,.examples,.case{grid-template-columns:1fr}.hero{padding:32px 0 24px;gap:25px}.lead{font-size:16px}.facts{margin-top:18px;gap:18px}.roles{grid-template-columns:1fr 1fr;padding:23px 0 30px}.roles p{font-size:14px}.diagram{padding:18px 10px}.node{font-size:14px}.nodes{gap:6px}.loop{font-size:13px}.hub span{font-size:12px}.wire{height:24px}section{padding:33px 0}.case,.try{padding:20px}.tabbar button{font-size:14px;padding:9px}.tabbar{gap:5px}summary{grid-template-columns:1fr 20px;gap:4px;padding:14px 11px}summary span{grid-row:2;grid-column:1/3;font-size:15px}summary:after{grid-area:1/2}summary code{font-size:12px}.answer{margin:0;padding:0 14px 20px}.filters{gap:5px}.filters button{padding:6px 9px}.examples{gap:12px}footer{font-size:13px}h1{font-size:clamp(32px,9vw,48px)}}
-@media print{nav,.filters,button,.facts,.tools,.tabbar{display:none!important}details,.try,.case{break-inside:avoid}.hero,section{padding:20px 0}details::details-content{content-visibility:visible}body{font-size:11pt}.answer{margin:0}}
+@media(max-width:960px){
+.hero{gap:22px}.diagram{padding:22px 14px}.diagram b{width:85%}.node span{font-size:12px}.roles{gap:18px}.facts{gap:10px}.trail{gap:18px}
+.step{grid-template-columns:26% minmax(0,1fr)}.step h3:before{display:block;margin-bottom:8px}
+}
+@media(max-width:760px){
+header{min-height:64px;flex-wrap:wrap;padding:13px 0;gap:10px}.brand{font-size:16px;gap:6px}nav{gap:14px;font-size:14px}
+.hero,.trail,.step{grid-template-columns:1fr}.hero{padding:32px 0 24px;gap:25px}.lead{font-size:16px}.facts{margin-top:18px;gap:18px}
+.roles{grid-template-columns:1fr 1fr;padding:23px 0 30px}.roles p,.benefits{font-size:14px}
+.diagram{padding:18px 10px}.node{font-size:14px}.nodes{gap:6px}.loop{font-size:13px}.hub span{font-size:12px}.wire{height:24px}
+section{padding:33px 0}.try,aside,.report{padding:16px}
+.step>*{grid-column:1}.step h3:before{display:inline}.step{gap:10px;padding:20px 0}.step details+details{margin-top:-10px}
+.commands button{position:static;transform:none}.commands pre{padding-right:10px;margin-bottom:10px}
+summary,.step summary{grid-template-columns:minmax(0,1fr) 20px;gap:4px;padding:14px 11px}summary span{grid-row:2;grid-column:1/3;font-size:15px}summary:after{grid-area:1/2}summary code{font-size:12px}
+.answer{margin:0;padding:0 14px 20px}.filters{gap:5px}.filters button{padding:6px 9px}footer{font-size:13px}h1{font-size:clamp(36px,10vw,52px)}
+td,th{padding:8px 4px;font-size:14px;vertical-align:top}td:first-child{width:30%}
+}
+@media(max-width:520px){nav{width:100%;justify-content:space-between}.benefits li{gap:10px}.facts{gap:12px}.cta{padding:10px 14px}code{overflow-wrap:anywhere}}
+@media print{nav,.filters,button,.facts,.tools{display:none!important}details,.try,.report,.diagram{break-inside:avoid}.hero,section{padding:20px 0}details::details-content{content-visibility:visible}body{font-size:11pt}.answer{margin:0}#catalog [hidden]{display:block!important}}
 </style>
 </head>
 <body id="top">
-<header><a class="brand" href="#top"><svg width="28" height="30" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M2 11 17 3l15 8-15 8z" fill="#e95b2c"/><path d="m2 17 15 8 15-8M2 24l15 8 15-8" stroke="currentColor" stroke-width="3.3"/></svg>个人 AI 工作台</a><nav><a href="#top">整体架构</a><a href="#walk">看示例</a><a href="#start">上手</a><a href="#skills">技能速查</a></nav></header>
+<header><a class="brand" href="#top"><svg width="28" height="30" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M2 11 17 3l15 8-15 8z" fill="#e95b2c"/><path d="m2 17 15 8 15-8M2 24l15 8 15-8" stroke="currentColor" stroke-width="3.3"/></svg>个人 AI 工作台</a><nav aria-label="手册目录"><a href="#top">概览</a><a href="#dirs">目录</a><a href="#skills">技能</a><a href="#start">定制</a><a href="#walk">模拟案例</a></nav></header>
 <main>
 <div class="hero">
-<div><div class="tag">使用手册　/　01　整体架构</div>
-<h1>从一句话开始，<br>AI 怎么找到路？</h1>
-<p class="lead">你说想做什么，AI 从根目录找工作区，沿途读规则，再按任务选技能。写简历时看职业证据，改产品时回项目验证。资料可以留在原处。</p>
-<div class="facts"><a class="cta" href="#walk">走一遍菜谱项目 ↓</a><a href="#skills">查 28 个技能 ↘</a></div></div>
-<div class="diagram" aria-label="从请求到工作区的路径">
-<b>你想完成什么？</b>
+<div>
+<div class="tag">01　/　个人 AI 工作台</div>
+<h1>换个对话，<br>也能接着做。</h1>
+<p class="lead">这套本地工作台把笔记、项目和写作资料接到一个入口。换个对话，能读文件的 AI 也能查到你上次做到哪儿，省去从头交代背景的功夫。</p>
+<ul class="benefits">
+<li><b>查记录</b>找回原话，分清设想和已采纳的决定。</li>
+<li><b>看进度</b>核对哪些已经完成，哪些还缺证据。</li>
+<li><b>写初稿</b>根据原始资料起草简历、周刊或教程。</li>
+</ul>
+<div class="facts"><a class="cta" href="#dirs">认识工作台 ↓</a><a href="#start">直接开始定制 ↘</a></div>
+</div>
+<figure class="diagram">
+<figcaption>整体架构</figcaption>
+<b>你说想做什么</b>
 <svg class="wire" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V30"/></svg>
-<b class="hub">根目录 · AGENTS.md<span>理解请求　→　选工作区　→　读本层规则</span></b>
+<b class="hub">总入口 · AGENTS.md<span>读共用约定，选择这次要去的工作区</span></b>
 <svg class="wire" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V30M16 30V15H84V30"/></svg>
-<div class="nodes"><div class="node">日常事务<span>记一条想法</span></div><div class="node">职业发展<span>核实一段经历</span></div><div class="node">菜谱产品<span>验证推荐结果</span></div></div>
-<div class="loop"><strong>↳</strong> 一个项目内部，也可以继续分出子项目</div>
-</div></div>
+<div class="nodes">
+<div class="node">个人空间<span>原话与决定</span></div>
+<div class="node">领域与项目<span>方法与进度</span></div>
+<div class="node">资源与作品<span>出处与成稿</span></div>
+</div>
+<svg class="wire" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V30M16 0V15H84V0"/></svg>
+<b class="result">交回结果、依据和下一步</b>
+<div class="loop">每层都有自己的规则，按需调用技能和脚本</div>
+</figure>
+</div>
+
+<section id="dirs">
+<div class="tag">02　/　目录</div>
+<h2>八个目录，各管什么？</h2>
+<p class="intro">根目录下有八类工作，每类都有自己的规则和范本。挑用得上的就好。已有的独立仓库可以登记原路径，资料继续留在原处。</p>
 <div class="roles">
-<div><h3><small>01</small>核心中枢</h3><p>这一层的定位、原则和偏好。</p></div>
-<div><h3><small>02</small>日常事务</h3><p>今天的原话、计划与承诺。</p></div>
-<div><h3><small>03</small>领域</h3><p>反复用到的方法、条件和反例。</p></div>
-<div><h3><small>04</small>项目</h3><p>正要办的事，有具体的验收目标。</p></div>
-<div><h3><small>05</small>资源</h3><p>书、报告、链接和原始出处。</p></div>
-<div><h3><small>06</small>作品</h3><p>独立成稿的周刊、简历和教程。</p></div>
-<div><h3><small>07</small>收件箱</h3><p>一时拿不准去向的材料。</p></div>
-<div><h3><small>08</small>系统能力</h3><p>规则、技能、命令与检查工具。</p></div>
+<div><h3><small>01</small>核心中枢</h3><p>我是谁、目前采纳的判断、希望 AI 怎样和我协作。</p></div>
+<div><h3><small>02</small>日常事务</h3><p>随手记下的原话、今天的计划、要跟进的事和回顾。</p></div>
+<div><h3><small>03</small>领域</h3><p>能跨项目复用的方法，包括适用条件、来源和反例。</p></div>
+<div><h3><small>04</small>项目</h3><p>一件正在推进的事，有目标、进度、证据和验收条件。</p></div>
+<div><h3><small>05</small>资源</h3><p>要回头查证的外部原文、链接、书和报告。</p></div>
+<div><h3><small>06</small>作品</h3><p>给特定读者的成稿，如周刊、简历和教程，保留版本。</p></div>
+<div><h3><small>07</small>收件箱</h3><p>先放下没时间整理、暂时没想好用途的材料。</p></div>
+<div><h3><small>08</small>系统能力</h3><p>定义怎么找到工作区、选技能、运行工具和检查结果。</p></div>
 </div>
-<section id="walk">
-<div class="tag">02　/　从根目录走到子项目</div>
-<h2>同一批食材，三种问法</h2>
-<p class="intro">每个工作区都有自己的 AGENTS.md，写明在这里做事的约定。SKILL.md 则讲某类任务具体怎么做。选一句话，看 AI 会读到哪一层。</p>
-<div class="tabbar" role="group" aria-label="选择请求" hidden></div>
-<div id="cases" aria-live="polite">
-<article class="case" data-label="改产品"><div><small>菜谱产品</small><div class="quote">“我想让用户按冰箱里的库存找菜，怎么验收？”</div><a href="#product-change">product-change ↘</a></div><div><p><em>先看产品需求。</em> 找到现有推荐入口，检查输入、边界情况和老版本兼容性。</p><p>只有范本时，可以交一份验收清单。只有接入实际代码并验证后，才能说改动已生效。</p></div></article>
-<article class="case" data-label="配一顿饭"><div><small>菜谱产品 → 智能配菜</small><div class="quote">“只有鸡蛋、番茄、油和盐，今晚能做什么？”</div><a href="#meal-plan">meal-plan ↘</a></div><div><p><em>在智能配菜这层停下。</em> 先给不缺食材的选择，例如番茄炒蛋。沿用家常说法，不自动下单。</p><p>这次只要一份菜单，用不到产品的测试记录。</p></div></article>
-<article class="case" data-label="验推荐"><div><small>菜谱产品 → 智能配菜 → 推荐验证</small><div class="quote">“去掉鸡蛋以后，还会推荐番茄炒蛋吗？”</div><a href="#check-menu">check-menu ↘</a></div><div><p><em>进入推荐验证。</em> 对照有鸡蛋和没鸡蛋两组输入。缺鸡蛋时，不能把这道菜列成无需补买的选择。</p><p>受众变成测试人员，先报失败用例。没有真实运行记录时，只能给出预期。</p></div></article>
-</div>
+<aside><h3>项目里还可以再分一层</h3>
+<p>在每个仓库的根目录放一份 <code>AGENTS.md</code>。项目变大后，可以在里面再分出自己的领域、子项目和作品。AI 从总入口出发，沿途读规则，到了能解决问题的那一层就停下。换个项目，再读新项目的约定。</p></aside>
+<details><summary><b>对照仓库文件</b><span>共用规则、脚本和自己的记录分别放在哪？</span></summary>
+<div class="answer">
+<p><code>AGENTS.md</code> 是总入口。<code>config/</code> 维护用途和默认偏好。<code>.agents/skills/</code> 放共用技能，工作区里也可以有同名目录。</p>
+<p><code>scripts/</code> 和 <code>lib/</code> 提供命令与实现。<code>contracts/</code> 定义数据格式，<code>tests/</code> 验证行为。<code>docs/</code> 和 <code>examples/</code> 放说明和样本。</p>
+<p><code>个人空间/</code> 放根目录的日常记录，<code>private/</code> 放自己启用的工作区，<code>.local/</code> 放本机偏好、登记表和数据库。这三处由 Git 忽略，请自行保护和备份。</p>
+</div></details>
 </section>
-<section id="start">
-<div class="tag">03　/　第一次使用</div>
-<h2>先试一次，再决定要接哪些资料</h2>
-<p class="intro">普通偏好优先采用离任务最近的一层。父层的隐私限制一路保留。每次只取任务需要的资料，切换分支时重新确认位置。</p>
-<div class="examples">
-<div class="try"><h3>用 AI 对话</h3><p>在能读取本地文件的 AI 中打开仓库根目录，直接说下面这段。没法读文件时，手工附上相关规则和脱敏样本。</p><div class="sample">先读根目录 AGENTS.md。用虚构样本演示一次推荐验证，告诉我经过了哪些工作区、用了哪个技能、能验证到哪一步。只演示，不保存。</div><button data-copy>复制开场白</button></div>
-<div class="try"><h3>在终端看路径</h3><p>在仓库根目录使用 Node.js 24 或更高版本。依次看演示、直接子层和生效规则。以下命令不会启动模型。</p><pre class="sample">npm run demo
-npm run desk -- map 菜谱
-npm run desk -- route 菜谱/智能配菜/推荐验证</pre><button data-copy>复制命令</button></div>
-</div>
-<details><summary><b>准备保存真实记录</b><span>什么时候可以写入？怎样避免写进示例？</span></summary><div class="answer"><p>route 只有 template 时仅供预览。先用 spaces 查已登记的工作区。没有菜谱库时，按需启用一次，之后只运行后两行。</p><pre>npm run desk -- init-space 菜谱
-npm run desk -- add note "检查缺蛋时的提示" --space 菜谱/智能配菜
-npm run desk -- find "缺蛋" --space 菜谱/智能配菜</pre><p>每次都要带上 --space，省略会回到根个人空间。已有独立仓库时，先核实其 AGENTS.md，用 register 登记原路径，在原仓按本地规则工作。切勿将私有材料写进分享范本。</p></div></details>
-</section>
+
 <section id="skills">
-<div class="tag">04　/　技能速查</div>
-<h2>你现在想办哪件事？</h2>
-<p class="intro">11 个共用技能处理记录、查找和协作，17 个专门技能分布在不同工作区。打开一项，复制示例给 AI。你可以换成自己的说法，无需背英文名。</p>
+<div class="tag">03　/　技能</div>
+<h2>28 个技能，什么时候用？</h2>
+<p class="intro">你用平常的话说要办什么事，AI 读对应的 <code>SKILL.md</code>，按里面的步骤查证、操作、交付。日常记录和工作区协作共用 11 个技能，其余 17 个按工作区选用。选一组，展开一项，看具体问法和预期结果。</p>
 <div id="controls" hidden>
-<div class="tools"><input type="search" id="query" placeholder="搜场景或技能，如「简历」「等待」「周刊」" aria-label="搜索技能"><div id="count" aria-live="polite"></div><button id="expand">展开全部结果</button></div>
+<div class="tools"><input type="search" id="query" placeholder="搜索全部技能，如「简历」「等待」「周刊」" aria-label="搜索全部技能"><div id="count" aria-live="polite"></div><button id="expand">展开全部结果</button></div>
 <div class="filters" role="group" aria-label="按场景筛选"></div>
 <p id="empty" hidden>没有匹配项。可以换个词，或<a href="#skills" id="reset"><u>重置筛选</u></a>。</p>
 </div>
@@ -216,7 +253,7 @@ npm run desk -- find "缺蛋" --space 菜谱/智能配菜</pre><p>每次都要�
 <details id="source-reading"><summary><b>写读书笔记<code>source-reading</code></b><span>想核对引用并把材料整理成读书稿</span></summary>
 <div class="answer"><small>作品 › 读书笔记</small><div class="sample">根据这章原文和批注写读书笔记，注明哪些是作者观点。</div><button data-copy>复制示例</button><p><b>预期结果　</b>保留版本与章节位置、论点限定和个人疑问，不拿摘录代表全书。</p></div></details>
 </article>
-<article><h3>菜谱递归示例</h3>
+<article><h3>产品与验证</h3>
 <details id="product-change"><summary><b>做产品改动<code>product-change</code></b><span>想改变产品功能或检查一次改动</span></summary>
 <div class="answer"><small>项目 › 菜谱产品</small><div class="sample">我想按冰箱库存推荐菜，先列验收条件和旧版本兼容风险。</div><button data-copy>复制示例</button><p><b>预期结果　</b>产品行为、边界与验证清单。只有模板时不会声称已经改好产品。</p></div></details>
 <details id="meal-plan"><summary><b>按库存配菜<code>meal-plan</code></b><span>要一份实际菜单</span></summary>
@@ -227,18 +264,77 @@ npm run desk -- find "缺蛋" --space 菜谱/智能配菜</pre><p>每次都要�
 <!-- skills:end -->
 </div>
 </section>
+
+<section id="start">
+<div class="tag">04　/　按自己的习惯定制</div>
+<h2>先挑一件你总要重新解释的事</h2>
+<p class="intro">先想好下次打开对话时，你想直接说哪句话、拿到什么结果。围绕它搭第一版，用得顺再添下一项。画像、自动化和其他项目都可以先空着。</p>
+<div class="steps">
+<div class="step">
+<h3>让 AI 带你梳理</h3>
+<p>拿到仓库后，解压或克隆，在 Codex 等能读本地文件的 AI 工具里打开根目录。只有这份手册，也可以把下面这段发给普通聊天工具。</p>
+<div class="try"><div class="sample">请带我搭一套适合自己的个人 AI 工作台。如果能读到仓库，先读 AGENTS.md 和 docs/给AI的搭建指引.md。先问我最近一次不得不重新解释的事，每次只问一个问题。弄清我已有的资料放在哪、下次想说什么、希望拿到什么。请列出能沿用的东西、最少要补的内容和可以跳过的部分。先别搬资料或写文件。没有文件权限，就用我提供的一小段脱敏材料演练。</div><button data-copy>复制给 AI</button></div>
+</div>
+<div class="step">
+<h3>决定资料放哪里</h3>
+<p>只用现有笔记也可以。想运行本地脚本，需要 Node.js 24 或更高版本，无需安装第三方依赖。在仓库根目录运行下面两行，生成或刷新 <code>个人空间/首页.md</code>，查看已有工作区。</p>
+<div class="commands"><pre class="sample">npm run setup
+npm run desk -- spaces</pre><button data-copy>复制命令</button></div>
+<details><summary><b>只想随手记</b><span>保留原话，下次按关键词查找。</span></summary><div class="answer"><p>告诉 AI「请把这句话原样记下，先别当成我的长期决定」。再让它按关键词找回。文件保存在本机个人空间，用普通编辑器就能打开。</p></div></details>
+<details><summary><b>已经有项目仓库</b><span>登记原位置，保留已有文件。</span></summary><div class="answer"><p>先看原仓根目录的 AGENTS.md。没有时参考「系统能力/独立仓入口范例.md」补一份。核对名称未占用，将名称和路径换成自己的，再依次登记、核对。</p><pre class="sample">npm run desk -- register 研究 ../research
+npm run desk -- route 研究</pre><button data-copy>复制命令</button><p>登记只存位置。跨仓时让 AI 读目标仓的规则，在原仓验证结果。</p></div></details>
+<details><summary><b>想建自己的工作区</b><span>按需建一层，再加子项目或作品。</span></summary><div class="answer"><p>把名称换成你自己的。第一行建立本机私有工作区，后两行是可选的子层和路径检查。</p><pre class="sample">npm run desk -- init-space 摄影 --group 领域
+npm run desk -- init-space 摄影/街拍集 --group 作品
+npm run desk -- route 摄影/街拍集</pre><button data-copy>复制命令</button><p>用 desk 读写这层笔记时，每次都加 <code>--space 摄影/街拍集</code>。省略会回到根个人空间。真实资料请保存在启用的私有工作区或原仓。</p></div></details>
+</div>
+<div class="step">
+<h3>把你的约定写下来</h3>
+<p>在自己的 <code>AGENTS.md</code> 里说明工作范围、以哪些原件为准、哪些操作要先问你，以及怎么判断做完了。一套动作重复做了几次，再把步骤写进本层的 <code>.agents/skills/技能名/SKILL.md</code>。</p>
+<details><summary><b>偏好怎么配</b><span>全局习惯和某个项目的要求不同，听哪一个？</span></summary><div class="answer"><p>本机通用习惯写进 <code>.local/workspace.json</code>。某个项目自己的约定写进该层 <code>workspace.json</code>。已有配置时只合并要改的字段。</p><pre>{
+  "preferences": { "回答顺序": "先列待核实的事" },
+  "restrictions": ["只使用脱敏样本"]
+}</pre><p>普通偏好就近采用，限制逐层保留。切换项目时重新读取，兄弟项目之间不互相继承偏好。规则不能代替文件权限管理。</p></div></details>
+</div>
+<div class="step">
+<h3>换个对话，试试能不能接着做</h3>
+<p>重新打开同一入口，直接说第一步想好的那句话。看 AI 能否指出原件、分清设想和已确认的决定、给出下一步。再问一件没记过的事，看它会不会说缺少依据。普通聊天工具需要重新附上相关材料。</p>
+</div>
+</div>
+<p class="note">仓库提供规则、范本和本地脚本。AI 由你选择，能读到的内容取决于你开放的文件。微信、语雀和定时日志需要另行接入，详细说明见 docs/接入与维护.md。</p>
+</section>
+
+<section id="walk">
+<div class="tag">05　/　模拟案例</div>
+<h2>少了鸡蛋，推荐结果应该怎么变？</h2>
+<p class="intro">假设你在做一个菜谱产品。下面用一条虚构请求，看看工作台怎么把你带到合适的子项目。</p>
+<div class="try"><div class="sample">用户选了「不用补买」。拿掉鸡蛋后，还会推荐番茄炒蛋吗？先帮我设计一组验证用例。</div><button data-copy>复制模拟请求</button></div>
+<div class="trail">
+<div><small>01　菜谱产品</small><h3>先辨认任务</h3><p>如果想改功能，在这里用 <a href="#product-change">product-change</a> 梳理需求。这次要验证已有行为，继续往下找。</p></div>
+<div><small>02　智能配菜</small><h3>沿用库存约束</h3><p>只问今晚吃什么，在这里用 <a href="#meal-plan">meal-plan</a> 就够了。这次还要比较两次输入，继续进入验证项目。</p></div>
+<div><small>03　推荐验证</small><h3>交付对照用例</h3><p>用 <a href="#check-menu">check-menu</a>，只改变鸡蛋这一项。按本层约定，面向测试人员，优先报告失败用例。</p></div>
+</div>
+<div class="report">
+<h3>模拟答复</h3>
+<p>目前只有范本，尚未运行真实产品。请固定同一版本，打开「不用补买」，分别试下面两组库存。</p>
+<table><thead><tr><th>输入库存</th><th>预期结果</th><th>实测</th></tr></thead><tbody>
+<tr><td>番茄、油、盐</td><td>不应出现番茄炒蛋。如果出现，记录为失败。</td><td>未运行</td></tr>
+<tr><td>番茄、油、盐、鸡蛋</td><td>番茄炒蛋符合库存条件，可以入选。</td><td>未运行</td></tr>
+</tbody></table>
+<p>拿到两次实际推荐列表后，才能判断产品有没有把缺食材的菜列进来。</p>
+</div>
+<details><summary><b>在本机核对路径</b><span>看哪些规则被替换，哪些仍然有效。</span></summary><div class="answer"><pre class="sample">npm run desk -- map 菜谱
+npm run desk -- route 菜谱/智能配菜/推荐验证</pre><button data-copy>复制命令</button><p>第一条列直接子层，第二条列沿途规则和可用技能。回答对象变成「测试人员」，上层的「不自动下单」仍生效。命令只预览工作台的选择过程，不启动 AI 或运行菜谱产品。</p></div></details>
+</section>
 </main>
-<footer><span>个人 AI 工作台　/　离线手册</span><a href="#top">回到架构 ↑</a></footer>
+<footer><span>个人 AI 工作台　/　离线手册</span><a href="#top">回到顶部 ↑</a></footer>
 <script>
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
-function group(sel,labels,choose){
+function group(sel,labels,choose,initial=0){
  const wrap=$(sel);
  const btns=labels.map(label=>{const b=document.createElement("button");b.textContent=label;wrap.append(b);return b});
  const select=i=>{btns.forEach((b,n)=>b.setAttribute("aria-pressed",String(n===i)));choose(i)};
- btns.forEach((b,i)=>b.onclick=()=>select(i));wrap.hidden=false;select(0);return select;
+ btns.forEach((b,i)=>b.onclick=()=>select(i));wrap.hidden=false;select(initial);return select;
 }
-const cases=all('.case');
-group('.tabbar',cases.map(c=>c.dataset.label),i=>cases.forEach((c,n)=>c.hidden=i!==n));
 const blocks=all('#catalog article'),items=all('#catalog details'),query=$('#query');
 let filter=0,visible=[];
 const toggle=$('#expand');
@@ -249,7 +345,7 @@ function refresh(){
  blocks.forEach((block,n)=>{
   let hits=0;
   for(const d of block.querySelectorAll('details')){
-   const raw=(d.id+' '+d.textContent).toLowerCase();
+   const raw=(block.querySelector('h3').textContent+' '+d.id+' '+d.textContent).toLowerCase();
    d.hidden=!!(filter && filter!==n+1)||!words.every(w=>raw.includes(w));
    if(!d.hidden){hits++;visible.push(d)}
   }
@@ -258,19 +354,19 @@ function refresh(){
  $('#count').textContent='显示 '+visible.length+' / '+items.length+' 项';
  $('#empty').hidden=!!visible.length;toggle.disabled=!visible.length;syncButton();
 }
-const pick=group('.filters',['全部',...blocks.map(b=>b.querySelector('h3').textContent)],i=>{filter=i;refresh()});
-query.oninput=refresh;
+const pick=group('.filters',['全部',...blocks.map(b=>b.querySelector('h3').textContent)],i=>{filter=i;refresh()},1);
+query.oninput=()=>pick(query.value.trim()?0:1);
 toggle.onclick=()=>{const open=!visible.every(d=>d.open);visible.forEach(d=>d.open=open);syncButton()};
 items.forEach(d=>d.ontoggle=syncButton);
 $('#controls').hidden=false;
-$('#reset').onclick=e=>{e.preventDefault();query.value='';pick(0);query.focus()};
+$('#reset').onclick=e=>{e.preventDefault();query.value='';pick(1);query.focus()};
 function jump(){
  const d=items.find(d=>'#'+d.id===location.hash);
  if(!d)return;
- query.value='';pick(0);d.open=true;d.scrollIntoView({block:'start'});
+ query.value='';pick(blocks.indexOf(d.closest('article'))+1);d.open=true;d.scrollIntoView({block:'start'});
 }
 window.addEventListener('hashchange',jump);
-all('.case a').forEach(a=>a.onclick=()=>{if(location.hash===a.hash)jump()});jump();
+all('.trail a').forEach(a=>a.onclick=()=>{if(location.hash===a.hash)jump()});jump();
 all('[data-copy]').forEach(b=>{
  const initial=b.textContent;
  b.onclick=async()=>{
